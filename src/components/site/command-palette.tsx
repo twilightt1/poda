@@ -24,6 +24,8 @@ import {
   Database,
   Lightbulb,
   Keyboard,
+  Sparkles,
+  Share2,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -248,6 +250,26 @@ export function CommandPalette() {
     window.dispatchEvent(new CustomEvent('open-keyboard-shortcuts'))
   }, [])
 
+  // Restart the first-visit onboarding tour (handled by <OnboardingTour />
+  // mounted in the root layout).
+  const handleRestartOnboarding = React.useCallback(() => {
+    window.dispatchEvent(new CustomEvent('restart-onboarding'))
+  }, [])
+
+  // Share the whole portfolio — copies URL to clipboard + shows a toast.
+  const handleSharePortfolio = React.useCallback(async () => {
+    try {
+      const url =
+        typeof window !== 'undefined'
+          ? window.location.href.split('#')[0].split('?')[0]
+          : 'https://portfolio.dataviz.dev'
+      await navigator.clipboard.writeText(url)
+      toast.success('Đã sao chép liên kết portfolio vào clipboard!')
+    } catch {
+      toast.error('Không thể sao chép. Vui lòng thử lại.')
+    }
+  }, [])
+
   // Open a project modal from anywhere via a CustomEvent. Scrolls to the
   // projects section first so the modal context is correct.
   const handleOpenProject = React.useCallback(
@@ -321,6 +343,18 @@ export function CommandPalette() {
         icon: Keyboard,
         run: handleOpenKeyboardShortcuts,
       },
+      {
+        id: 'restart-onboarding',
+        label: 'Xem lại hướng dẫn',
+        icon: Sparkles,
+        run: handleRestartOnboarding,
+      },
+      {
+        id: 'share-portfolio',
+        label: 'Chia sẻ portfolio',
+        icon: Share2,
+        run: handleSharePortfolio,
+      },
     ],
     [
       resolvedTheme,
@@ -330,6 +364,8 @@ export function CommandPalette() {
       handleScrollTop,
       handleDownloadResume,
       handleOpenKeyboardShortcuts,
+      handleRestartOnboarding,
+      handleSharePortfolio,
     ]
   )
 

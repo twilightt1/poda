@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { BarChart3, Linkedin, Github, Twitter, Mail, ArrowUp, Clock, MapPin, Sparkles } from 'lucide-react'
 
 import { profile, navItems, stats } from '@/lib/portfolio-data'
+import { SharePortfolio } from '@/components/site/share-portfolio'
 
 /** Live local time clock (Asia/Saigon). Updates every second, client-only. */
 function LiveClock() {
@@ -160,13 +161,16 @@ export function Footer() {
           <p className="text-center text-xs text-muted-foreground sm:text-left">
             © {year} {profile.name}. Thiết kế & xây dựng với Next.js, Tailwind CSS & Recharts.
           </p>
-          <a
-            href="#home"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/50 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-md"
-          >
-            <ArrowUp className="h-3.5 w-3.5" />
-            Về đầu trang
-          </a>
+          <div className="flex items-center gap-3">
+            <SharePortfolio variant="pill" />
+            <a
+              href="#home"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/50 px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary hover:shadow-md"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+              Về đầu trang
+            </a>
+          </div>
         </div>
       </div>
     </footer>

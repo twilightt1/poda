@@ -198,17 +198,22 @@ export function KeyboardShortcutsDialog() {
 function ShortcutRow({ shortcut }: { shortcut: Shortcut }) {
   const sep = shortcut.join ?? '+'
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-accent/40">
-      <span className="text-sm text-foreground/85">
+    <div className="group/shortcut flex items-center justify-between gap-3 rounded-lg px-3 py-2 transition-all hover:bg-accent/50 hover:pl-3.5">
+      <span className="flex items-center gap-2 text-sm text-foreground/85 transition-colors group-hover/shortcut:text-foreground">
+        <span className="h-1 w-1 rounded-full bg-transparent transition-colors group-hover/shortcut:bg-primary" aria-hidden />
         {shortcut.description}
       </span>
       <span className="flex shrink-0 items-center">
         {shortcut.keys.map((k, i) => (
           <React.Fragment key={`${k}-${i}`}>
             {i > 0 && (
-              <span className="mx-1 text-muted-foreground">{sep}</span>
+              <span className="mx-1 text-xs font-semibold text-muted-foreground transition-colors group-hover/shortcut:text-primary/70">
+                {sep}
+              </span>
             )}
-            <kbd className="inline-flex min-w-[28px] items-center justify-center rounded-md border border-border bg-muted px-2 py-1 font-mono text-xs font-semibold text-foreground shadow-sm">
+            <kbd
+              className="inline-flex min-w-[28px] items-center justify-center rounded-md border border-border bg-muted px-2 py-1 font-mono text-xs font-semibold text-foreground shadow-sm transition-all duration-200 group-hover/shortcut:scale-110 group-hover/shortcut:border-primary/50 group-hover/shortcut:bg-primary/10 group-hover/shortcut:text-primary group-hover/shortcut:shadow-md"
+            >
               {k}
             </kbd>
           </React.Fragment>
