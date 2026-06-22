@@ -38,6 +38,10 @@ export function SectionHeader({
       <h2 className="max-w-2xl text-balance text-3xl font-bold tracking-tight sm:text-4xl md:text-[2.6rem] md:leading-[1.1]">
         {title}
       </h2>
+      <span
+        className={cn('shimmer-divider h-px w-16', align === 'center' && 'mx-auto')}
+        aria-hidden
+      />
       {description && (
         <p
           className={cn(

@@ -3,7 +3,7 @@
 import * as React from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Menu, X, BarChart3 } from 'lucide-react'
+import { Menu, X, BarChart3, Search } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 import { navItems, profile } from '@/lib/portfolio-data'
@@ -83,6 +83,17 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden h-9 w-9 rounded-full border border-border/60 bg-background/60 backdrop-blur transition-colors hover:bg-accent sm:inline-flex"
+            aria-label="Mở thanh tìm kiếm (Ctrl+K)"
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent('open-command-palette'))
+            }
+          >
+            <Search className="h-[1.1rem] w-[1.1rem]" />
+          </Button>
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <a href="#contact">Liên hệ</a>
           </Button>

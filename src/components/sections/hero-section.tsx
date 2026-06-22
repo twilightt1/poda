@@ -31,7 +31,7 @@ function StatCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: 0.6 + index * 0.1 }}
-      className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur transition-colors hover:border-primary/40"
+      className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur card-hover-lift hover:border-primary/40"
     >
       <div className="mb-2 flex items-center justify-between">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -57,6 +57,7 @@ export function HeroSection() {
     >
       {/* Background layers */}
       <div className="absolute inset-0 -z-10 bg-grid" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-aurora" aria-hidden />
       <div
         className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,oklch(0.55_0.13_162/0.18),transparent)]"
         aria-hidden
@@ -177,6 +178,22 @@ export function HeroSection() {
             <StatCard key={stat.label} stat={stat} index={i} />
           ))}
         </div>
+
+        {/* Scroll to explore indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.9 }}
+          className="mt-12 hidden justify-center lg:flex"
+          aria-hidden
+        >
+          <a href="#about" className="group flex flex-col items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-primary">
+            <span className="uppercase tracking-widest">Cuộn để khám phá</span>
+            <span className="flex h-9 w-5 items-start justify-center rounded-full border border-border/70 p-1">
+              <span className="h-2 w-1 animate-bounce rounded-full bg-primary" />
+            </span>
+          </a>
+        </motion.div>
       </div>
     </section>
   )
@@ -197,7 +214,7 @@ function HeroVisual() {
           <img
             src={profile.avatar}
             alt={`${profile.name} — ${profile.role}`}
-            className="relative h-20 w-20 rounded-full border-4 border-background object-cover shadow-xl sm:h-24 sm:w-24"
+            className="glow-ring relative h-20 w-20 rounded-full border-4 border-background object-cover shadow-xl sm:h-24 sm:w-24"
             loading="eager"
           />
           <span className="absolute -bottom-1 -left-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-background bg-primary text-[10px] font-bold text-primary-foreground">
@@ -207,7 +224,7 @@ function HeroVisual() {
       </motion.div>
 
       {/* Main card */}
-      <div className="glow-primary relative rounded-3xl border border-border/60 bg-card/80 p-5 backdrop-blur-xl animate-float">
+      <div className="glow-primary gradient-border relative rounded-3xl border border-border/60 bg-card/80 p-5 backdrop-blur-xl animate-float">
         <div className="flex items-center justify-between pr-16 sm:pr-20">
           <div>
             <p className="text-sm font-semibold">{profile.name}</p>

@@ -38,9 +38,11 @@ export type NavItem = { label: string; href: string }
 export const navItems: NavItem[] = [
   { label: 'Trang chủ', href: '#home' },
   { label: 'Giới thiệu', href: '#about' },
+  { label: 'Quy trình', href: '#process' },
   { label: 'Kỹ năng', href: '#skills' },
   { label: 'Showcase', href: '#showcase' },
   { label: 'Dự án', href: '#projects' },
+  { label: 'Đánh giá', href: '#testimonials' },
   { label: 'Kinh nghiệm', href: '#experience' },
   { label: 'Liên hệ', href: '#contact' },
 ]
@@ -514,5 +516,105 @@ export const showcaseItems: ShowcaseItem[] = [
     title: 'Mật độ hoạt động người dùng',
     caption: 'Heatmap cường độ hoạt động theo ngày trong tuần và khung giờ.',
     insight: 'Khung giờ 18h-21h cuối tuần là peak — lịch chạy chiến dịch nên tập trung vào đây.',
+  },
+]
+
+// ===== Process / Methodology =====
+
+export type ProcessStep = {
+  step: string // "01", "02" ...
+  icon: string // lucide icon name key
+  title: string
+  description: string
+  accent: string // chart color token
+}
+
+export const processSteps: ProcessStep[] = [
+  {
+    step: '01',
+    icon: 'search',
+    title: 'Hiểu vấn đề',
+    description:
+      'Lắng nghe stakeholder, xác định câu hỏi kinh doanh cốt lõi và định nghĩa metric thành công trước khi viết một dòng SQL.',
+    accent: 'var(--chart-1)',
+  },
+  {
+    step: '02',
+    icon: 'database',
+    title: 'Thu thập & Làm sạch',
+    description:
+      'Trích xuất dữ liệu từ nhiều nguồn, làm sạch, chuẩn hóa và xây dựng mô hình dữ liệu đáng tin cậy để phân tích.',
+    accent: 'var(--chart-2)',
+  },
+  {
+    step: '03',
+    icon: 'bar-chart-3',
+    title: 'Phân tích & Trực quan hóa',
+    description:
+      'Khai phá thống kê, phát hiện pattern và trình bày insight qua dashboard/báo cáo thuyết phục, dễ hiểu cho mọi cấp.',
+    accent: 'var(--chart-3)',
+  },
+  {
+    step: '04',
+    icon: 'rocket',
+    title: 'Hành động & Đo lường',
+    description:
+      'Đề xuất hành động cụ thể, theo dõi tác động bằng metric và lặp lại quy trình dựa trên dữ liệu thực tế.',
+    accent: 'var(--chart-4)',
+  },
+]
+
+// ===== Testimonials =====
+
+export type Testimonial = {
+  id: string
+  quote: string
+  name: string
+  role: string
+  company: string
+  initials: string
+  accent: string // chart color token (var(--chart-1)..var(--chart-5))
+}
+
+export const testimonials: Testimonial[] = [
+  {
+    id: 't1',
+    quote:
+      'Anh không chỉ phân tích tốt mà còn biết cách trình bày để ban giám đốc hiểu và hành động. Dashboard của anh thay đổi cách chúng tôi điều hành công ty.',
+    name: 'Trần Hoàng',
+    role: 'CPO',
+    company: 'ShopVn Express',
+    initials: 'TH',
+    accent: 'var(--chart-1)',
+  },
+  {
+    id: 't2',
+    quote:
+      'Pipeline dữ liệu mà Minh Anh xây dựng giúp team marketing ra quyết định nhanh gấp 3 lần. ROAS chiến dịch tăng rõ rệt sau khi áp dụng phân khúc RFM.',
+    name: 'Lê Mai',
+    role: 'Head of Growth',
+    company: 'PayNow Fintech',
+    initials: 'LM',
+    accent: 'var(--chart-2)',
+  },
+  {
+    id: 't3',
+    quote:
+      'Mô hình dự đoán churn của Minh Anh giúp đội retention chủ động tiếp cận khách hàng trước khi quá muộn. Tiết kiệm cho công ty hàng tỷ đồng mỗi năm.',
+    name: 'Phạm Tuấn',
+    role: 'COO',
+    company: 'ShopVn Express',
+    initials: 'PT',
+    accent: 'var(--chart-3)',
+  },
+  {
+    id: 't4',
+    quote:
+      'Làm việc với Minh Anh là trải nghiệm tuyệt vời — chuyên nghiệp, đúng deadline và luôn vượt kỳ vọng về chất lượng phân tích.',
+    name: 'Nguyễn Linh',
+    role: 'Data Manager',
+    company: 'MediaMetrics',
+    initials: 'NL',
+    accent: 'var(--chart-4)',
   },
 ]

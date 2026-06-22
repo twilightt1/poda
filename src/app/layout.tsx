@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
+import { CommandPalette } from "@/components/site/command-palette";
 import { profile } from "@/lib/portfolio-data";
 
 const geistSans = Geist({
@@ -88,6 +89,7 @@ export default function RootLayout({
         >
           {children}
           <Toaster />
+          <CommandPalette />
         </ThemeProvider>
         <script
           type="application/ld+json"
