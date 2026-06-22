@@ -36,6 +36,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog'
 import { Badge } from '@/components/ui/badge'
+import { ProjectShare } from '@/components/site/project-share'
 
 const tooltipStyle = {
   backgroundColor: 'var(--popover)',
@@ -286,25 +287,28 @@ export function ProjectModal({
             <a
               href="#contact"
               onClick={() => onOpenChange(false)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-105"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lg transition-all hover:scale-105 hover-soft-ring"
             >
               Trao đổi dự án tương tự
               <ArrowRight className="h-4 w-4" />
             </a>
             <button
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:border-primary/40 hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/50 px-4 py-2 text-sm font-medium text-foreground/80 transition-all hover:border-primary/40 hover:text-primary hover-soft-ring"
               type="button"
             >
               <Github className="h-4 w-4" />
               Xem code
             </button>
             <button
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:border-primary/40 hover:text-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/50 px-4 py-2 text-sm font-medium text-foreground/80 transition-all hover:border-primary/40 hover:text-primary hover-soft-ring"
               type="button"
             >
               <ExternalLink className="h-4 w-4" />
               Live demo
             </button>
+            <div className="ml-auto">
+              <ProjectShare project={project} />
+            </div>
           </div>
         </div>
       </DialogContent>

@@ -30,6 +30,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { ProjectModal } from '@/components/sections/project-modal'
 import { useSpotlightCard } from '@/hooks/use-spotlight-card'
+import { useProjectDeepLink } from '@/components/site/project-share'
 import { cn } from '@/lib/utils'
 
 const categories = ['Tất cả', 'BI Dashboard', 'Phân tích dự đoán', 'ETL Pipeline', 'A/B Testing'] as const
@@ -270,6 +271,10 @@ export function ProjectsSection() {
     () => (active === 'Tất cả' ? projects : projects.filter((p) => p.category === active)),
     [active]
   )
+
+  // Support deep-linking via ?project=<id> in URL — auto-opens the modal
+  // for a specific project when the page is loaded with that query param.
+  useProjectDeepLink()
 
   // Allow other parts of the app (e.g. the command palette) to deep-open a
   // project modal by dispatching a `open-project-modal` CustomEvent with the
