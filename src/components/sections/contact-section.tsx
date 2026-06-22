@@ -98,6 +98,7 @@ export function ContactSection() {
         className="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_50%_100%,oklch(0.55_0.13_162/0.12),transparent)]"
         aria-hidden
       />
+      <div className="absolute inset-0 -z-10 bg-dots opacity-40" aria-hidden />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Liên hệ"
@@ -118,7 +119,7 @@ export function ContactSection() {
             transition={{ duration: 0.5 }}
             className="space-y-4"
           >
-            <Card className="overflow-hidden border-border/60">
+            <Card className="overflow-hidden border-border/60 gradient-border">
               <CardContent className="bg-gradient-to-br from-primary/10 via-card to-chart-2/10 p-6">
                 <div className="flex items-center gap-3">
                   <img
@@ -138,7 +139,7 @@ export function ContactSection() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/60">
+            <Card className="border-border/60 glass">
               <CardContent className="p-5">
                 <ul className="space-y-3.5">
                   {channels.map((c) => (
@@ -180,7 +181,7 @@ export function ContactSection() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/60">
+            <Card className="border-border/60 glass">
               <CardContent className="p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold">
                   <MessageSquare className="h-4 w-4 text-primary" />
@@ -212,7 +213,7 @@ export function ContactSection() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.5 }}
           >
-            <Card className="border-border/60 shadow-sm">
+            <Card className="border-border/60 shadow-sm border-glow">
               <CardContent className="p-6 sm:p-7">
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
                   <div className="grid gap-4 sm:grid-cols-2">

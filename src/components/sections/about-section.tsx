@@ -55,6 +55,7 @@ const services = [
 export function AboutSection() {
   return (
     <section id="about" className="relative scroll-mt-20 py-20 sm:py-24">
+      <div className="absolute inset-0 -z-10 bg-aurora opacity-40" aria-hidden />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Giới thiệu"
@@ -92,7 +93,7 @@ export function AboutSection() {
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
                 >
-                  <Card className="h-full border-border/60 transition-all hover:border-primary/40 hover:shadow-md">
+                  <Card className="h-full border-border/60 transition-all hover:border-primary/40 hover:shadow-md card-hover-lift">
                     <CardContent className="p-5">
                       <h3 className="flex items-center gap-2 text-base font-semibold">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
@@ -148,7 +149,7 @@ export function AboutSection() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="overflow-hidden border-border/60">
+              <Card className="overflow-hidden border-border/60 border-glow">
                 <CardContent className="p-0">
                   <div className="flex items-center justify-between bg-gradient-to-r from-primary/10 to-chart-2/10 px-5 py-3">
                     <div className="flex items-center gap-2.5">
@@ -195,7 +196,7 @@ export function AboutSection() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <Card className="border-border/60">
+              <Card className="border-border/60 glass">
                 <CardContent className="p-5">
                   <div className="flex items-center justify-between">
                     <div>
@@ -250,7 +251,7 @@ export function AboutSection() {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <Card className="border-border/60">
+              <Card className="border-border/60 gradient-border">
                 <CardContent className="p-5">
                   <p className="flex items-center gap-2 text-sm font-semibold">
                     <Award className="h-4 w-4 text-primary" />

@@ -12,7 +12,11 @@ import { Badge } from '@/components/ui/badge'
 export function ExperienceSection() {
   return (
     <section id="experience" className="relative scroll-mt-20 py-20 sm:py-24">
-      <div className="absolute inset-0 -z-10 bg-grid opacity-50" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-dots opacity-60" aria-hidden />
+      <div
+        className="absolute left-1/2 top-0 -z-10 h-80 w-80 -translate-x-1/2 rounded-full bg-chart-1/8 blur-3xl"
+        aria-hidden
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Kinh nghiệm"
@@ -52,7 +56,7 @@ export function ExperienceSection() {
                   <Briefcase className="h-3.5 w-3.5" />
                 </span>
 
-                <Card className="border-border/60 transition-all hover:border-primary/40 hover:shadow-lg">
+                <Card className="border-border/60 transition-all hover:border-primary/40 hover:shadow-lg card-hover-lift glass">
                   <CardContent className="p-5">
                     <div
                       className={`flex flex-wrap items-center gap-2 ${

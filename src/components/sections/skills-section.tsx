@@ -20,6 +20,7 @@ import {
 
 import { skillCategories, competencyRadar } from '@/lib/portfolio-data'
 import { SectionHeader } from '@/components/site/section-header'
+import { TechMarquee } from '@/components/site/tech-marquee'
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
@@ -98,7 +99,7 @@ export function SkillsSection() {
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.45, delay: idx * 0.05 }}
                 >
-                  <Card className="group h-full border-border/60 transition-all hover:border-primary/40 hover:shadow-lg">
+                  <Card className="group h-full border-border/60 transition-all hover:border-primary/40 hover:shadow-lg card-hover-lift glass">
                     <CardContent className="p-5">
                       <div className="flex items-start gap-3">
                         <span
@@ -138,7 +139,7 @@ export function SkillsSection() {
             transition={{ duration: 0.5 }}
             className="lg:sticky lg:top-24 lg:self-start"
           >
-            <Card className="overflow-hidden border-border/60">
+            <Card className="overflow-hidden border-border/60 border-glow">
               <CardContent className="p-5">
                 <div className="flex items-center justify-between">
                   <div>
@@ -202,7 +203,7 @@ export function SkillsSection() {
             </Card>
 
             {/* Tech badges */}
-            <Card className="mt-5 border-border/60">
+            <Card className="mt-5 border-border/60 gradient-border">
               <CardContent className="p-5">
                 <h3 className="text-sm font-semibold">Tech stack yêu thích</h3>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -210,13 +211,15 @@ export function SkillsSection() {
                     'SQL', 'Python', 'Pandas', 'BigQuery', 'Snowflake', 'dbt',
                     'Power BI', 'Tableau', 'Looker', 'Airflow', 'Git', 'Jupyter',
                     'scikit-learn', 'Excel', 'R', 'Figma',
-                  ].map((tech) => (
+                  ].map((tech, i) => (
                     <span
                       key={tech}
                       className={cn(
                         'rounded-md border border-border/60 bg-background/60 px-2.5 py-1',
-                        'text-xs font-medium text-foreground/80 transition-colors hover:border-primary/40 hover:text-primary'
+                        'text-xs font-medium text-foreground/80 transition-all hover:border-primary/40 hover:text-primary hover:shadow-sm',
+                        'hover:-translate-y-0.5'
                       )}
+                      style={{ transitionDelay: `${i * 15}ms` }}
                     >
                       {tech}
                     </span>
@@ -225,6 +228,34 @@ export function SkillsSection() {
               </CardContent>
             </Card>
           </motion.div>
+        </div>
+
+        {/* Tech stack marquee */}
+        <div className="mt-16">
+          <SectionHeader
+            eyebrow="Công cụ"
+            title={
+              <>
+                Công cụ tôi sử dụng <span className="text-gradient">hàng ngày</span>
+              </>
+            }
+            align="center"
+          />
+
+          <div className="relative mt-8 rounded-2xl border border-border/60 bg-dots py-8">
+            <div className="space-y-4">
+              <TechMarquee
+                items={['SQL', 'Python', 'Pandas', 'BigQuery', 'Snowflake', 'dbt', 'Power BI']}
+                speed={30}
+                direction="left"
+              />
+              <TechMarquee
+                items={['Tableau', 'Looker', 'Airflow', 'Git', 'Jupyter', 'scikit-learn', 'Excel', 'R', 'Figma']}
+                speed={35}
+                direction="right"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -24,6 +24,7 @@ import {
 
 import { projects, type Project } from '@/lib/portfolio-data'
 import { SectionHeader } from '@/components/site/section-header'
+import { TiltCard } from '@/components/site/tilt-card'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { ProjectModal } from '@/components/sections/project-modal'
@@ -144,6 +145,7 @@ function ProjectCard({
       transition={{ duration: 0.4, delay: Math.min(index * 0.05, 0.3) }}
       className="h-full"
     >
+      <TiltCard tiltAmount={6} className="h-full">
       <Card
         role="button"
         tabIndex={0}
@@ -241,6 +243,7 @@ function ProjectCard({
           </div>
         </CardContent>
       </Card>
+      </TiltCard>
     </motion.article>
   )
 }

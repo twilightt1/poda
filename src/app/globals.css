@@ -412,4 +412,36 @@
     0%, 100% { opacity: 0.5; }
     50% { opacity: 0.9; }
   }
+
+  /* Floating badge bounce — gentle up-down animation for badges/tags */
+  .animate-bounce-slow {
+    animation: bounceSlow 3s ease-in-out infinite;
+  }
+  @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Radial glow pulse — pulsing glow background for highlighted sections */
+  .glow-pulse {
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+
+  /* Staggered children — utility for applying staggered animation delays */
+  .stagger-1 { animation-delay: 100ms; }
+  .stagger-2 { animation-delay: 200ms; }
+  .stagger-3 { animation-delay: 300ms; }
+  .stagger-4 { animation-delay: 400ms; }
+
+  /* Gradient line — horizontal gradient accent line */
+  .gradient-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--chart-1), var(--chart-2), var(--chart-3));
+    border-radius: 9999px;
+    opacity: 0.6;
+  }
 }

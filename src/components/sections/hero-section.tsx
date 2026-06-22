@@ -9,6 +9,8 @@ import { profile, stats, revenueTrend } from '@/lib/portfolio-data'
 import { useCountUp } from '@/hooks/use-count-up'
 import { Button } from '@/components/ui/button'
 import { Magnetic } from '@/components/site/magnetic'
+import { AnimatedParticles } from '@/components/site/animated-particles'
+import { TypingText } from '@/components/site/typing-text'
 import { cn } from '@/lib/utils'
 
 const iconMap = {
@@ -59,6 +61,7 @@ export function HeroSection() {
       {/* Background layers */}
       <div className="absolute inset-0 -z-10 bg-grid" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-aurora" aria-hidden />
+      <AnimatedParticles />
       <div
         className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,oklch(0.55_0.13_162/0.18),transparent)]"
         aria-hidden
@@ -110,7 +113,20 @@ export function HeroSection() {
                 {profile.role}
               </span>
               <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground">{profile.tagline}</span>
+              {/* Static text for SSR/SEO, replaced by TypingText on client */}
+              <span className="text-muted-foreground sm:hidden">{profile.tagline}</span>
+              <span className="hidden text-muted-foreground sm:inline">
+                <TypingText
+                  texts={[
+                    'Biến dữ liệu thô thành quyết định kinh doanh',
+                    'Từ SQL đến Storytelling',
+                    'Dashboard thiết kế cho người ra quyết định',
+                    'Insight hành động từ big data',
+                  ]}
+                  speed={60}
+                  pauseDuration={2000}
+                />
+              </span>
             </motion.p>
 
             <motion.p
