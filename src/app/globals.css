@@ -444,4 +444,242 @@
     border-radius: 9999px;
     opacity: 0.6;
   }
+
+  /* ===========================================================
+     Scroll-driven animations (CSS scroll-timeline / view-timeline)
+     Progressive enhancement — falls back to visible if unsupported.
+     =========================================================== */
+
+  /* Fade + slide up as element enters viewport from bottom */
+  .scroll-reveal-up {
+    animation: scrollRevealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  @keyframes scrollRevealUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Fade + scale up as element enters viewport */
+  .scroll-reveal-scale {
+    animation: scrollRevealScale linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+  @keyframes scrollRevealScale {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* Fade + slide from left as element enters viewport */
+  .scroll-reveal-left {
+    animation: scrollRevealLeft linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  @keyframes scrollRevealLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Fade + slide from right as element enters viewport */
+  .scroll-reveal-right {
+    animation: scrollRevealRight linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+  @keyframes scrollRevealRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Slow parallax — element drifts upward as user scrolls past */
+  .scroll-parallax-slow {
+    animation: parallaxSlow linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  @keyframes parallaxSlow {
+    from { transform: translateY(60px); }
+    to   { transform: translateY(-60px); }
+  }
+
+  /* Fast parallax — more pronounced drift */
+  .scroll-parallax-fast {
+    animation: parallaxFast linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  @keyframes parallaxFast {
+    from { transform: translateY(120px); }
+    to   { transform: translateY(-120px); }
+  }
+
+  /* Progress bar tied to scroll position of element through viewport */
+  .scroll-progress-bar {
+    transform-origin: left center;
+    animation: scrollGrowX linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 100%;
+  }
+  @keyframes scrollGrowX {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Honor reduced motion: disable all scroll-driven animations */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal-up,
+    .scroll-reveal-scale,
+    .scroll-reveal-left,
+    .scroll-reveal-right,
+    .scroll-parallax-slow,
+    .scroll-parallax-fast,
+    .scroll-progress-bar {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ===========================================================
+     New visual utilities — mesh gradients, stripes, glows, etc.
+     =========================================================== */
+
+  /* Mesh gradient — soft multi-radial emerald/teal/amber wash */
+  .bg-mesh {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(at 18% 22%, color-mix(in oklch, var(--chart-1) 22%, transparent) 0px, transparent 50%),
+      radial-gradient(at 82% 18%, color-mix(in oklch, var(--chart-2) 18%, transparent) 0px, transparent 50%),
+      radial-gradient(at 75% 82%, color-mix(in oklch, var(--chart-3) 14%, transparent) 0px, transparent 50%),
+      radial-gradient(at 22% 78%, color-mix(in oklch, var(--chart-4) 12%, transparent) 0px, transparent 50%);
+  }
+
+  /* Diagonal stripe pattern — subtle texture for accents */
+  .bg-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      color-mix(in oklch, var(--primary) 8%, transparent) 0px,
+      color-mix(in oklch, var(--primary) 8%, transparent) 1px,
+      transparent 1px,
+      transparent 8px
+    );
+  }
+
+  /* Larger glow shadow for prominent cards */
+  .shadow-glow-lg {
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--primary) 18%, transparent),
+      0 24px 60px -20px color-mix(in oklch, var(--primary) 45%, transparent),
+      0 8px 24px -8px color-mix(in oklch, var(--chart-2) 30%, transparent);
+  }
+
+  /* Animated shimmer text — gradient sweep across text */
+  .animate-shimmer-text {
+    background: linear-gradient(
+      100deg,
+      var(--foreground) 30%,
+      var(--chart-1) 45%,
+      var(--chart-2) 55%,
+      var(--foreground) 70%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  /* Dashed gradient border — decorative frame */
+  .border-dashed-gradient {
+    border: 1.5px dashed transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(120deg, var(--chart-1), var(--chart-2), var(--chart-3)) border-box;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  /* Pretty text wrapping */
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Inset glow on hover (inner shadow ring) */
+  .hover-inset-glow {
+    transition: box-shadow 0.3s ease;
+  }
+  .hover-inset-glow:hover {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklch, var(--primary) 40%, transparent),
+      inset 0 0 24px -4px color-mix(in oklch, var(--primary) 20%, transparent);
+  }
+
+  /* Number ticker monospace alignment for stats */
+  .tabular-fade {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* Conic accent — animated conic-gradient corner glow */
+  .conic-accent {
+    position: relative;
+    overflow: hidden;
+  }
+  .conic-accent::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: -100px;
+    right: -100px;
+    background: conic-gradient(from 0deg, transparent, color-mix(in oklch, var(--chart-1) 30%, transparent), transparent 60%);
+    animation: spin 12s linear infinite;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Ribbon corner accent — small triangle in top-right */
+  .corner-ribbon {
+    position: relative;
+  }
+  .corner-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent var(--primary) transparent transparent;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* Background scanning sweep — moving highlight across surface */
+  .bg-scan {
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-scan::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklch, var(--primary) 10%, transparent) 50%,
+      transparent 70%
+    );
+    transform: translateX(-100%);
+    animation: scanSweep 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes scanSweep {
+    0%, 100% { transform: translateX(-100%); }
+    50%      { transform: translateX(100%); }
+  }
 }

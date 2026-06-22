@@ -1,0 +1,766 @@
+     1→// Centralized portfolio content — easy to customize in the future.
+     2→// All sample data is fictional and represents a Senior Data Analyst profile.
+     3→
+     4→export const profile = {
+     5→  name: 'Minh Anh Trần',
+     6→  initials: 'MA',
+     7→  role: 'Senior Data Analyst',
+     8→  tagline: 'Biến dữ liệu thô thành quyết định kinh doanh',
+     9→  location: 'TP. Hồ Chí Minh, Việt Nam',
+    10→  email: 'minhanh.tran@dataviz.dev',
+    11→  phone: '+84 90 123 4567',
+    12→  availability: 'Sẵn sàng cho dự án freelance & toàn thời gian',
+    13→  resumeUrl: '#',
+    14→  avatar: '/avatars/avatar.png',
+    15→  social: {
+    16→    github: 'https://github.com',
+    17→    linkedin: 'https://linkedin.com',
+    18→    twitter: 'https://twitter.com',
+    19→  },
+    20→  bioShort:
+    21→    'Data Analyst với hơn 6 năm kinh nghiệm biến dữ liệu phức tạp thành insight hành động được. Chuyên gia về SQL, Python, Power BI và kể chuyện bằng dữ liệu.',
+    22→  bioLong: [
+    23→    'Tôi là một Data Analyst đam mê khám phá những câu chuyện ẩn sau các con số. Trong hơn 6 năm làm việc, tôi đã hỗ trợ các đội ngũ product, marketing và tài chính đưa ra quyết định dựa trên dữ liệu tại các công ty thương mại điện tử và fintech.',
+    24→    'Thế mạnh lớn nhất của tôi là kết hợp kỹ năng kỹ thuật (SQL, Python, dbt) với tư duy kinh doanh và khả năng trực quan hóa dữ liệu sắc bén. Tôi tin rằng một biểu đồ tốt có thể thay thế một báo cáo dài 50 trang.',
+    25→    'Tôi liên tục học hỏi các công nghệ mới — từ hiện đại hóa data warehouse đến ứng dụng machine learning cơ bản trong phân tích dự đoán — để mang lại giá trị thực sự cho doanh nghiệp.',
+    26→  ],
+    27→} as const
+    28→
+    29→export const stats = [
+    30→  { label: 'Năm kinh nghiệm', value: 6, suffix: '+', icon: 'briefcase' },
+    31→  { label: 'Dự án hoàn thành', value: 48, suffix: '', icon: 'folder' },
+    32→  { label: 'Dashboard xây dựng', value: 120, suffix: '+', icon: 'layout-dashboard' },
+    33→  { label: 'Tốc độ query cải thiện', value: 73, suffix: '%', icon: 'trending-up' },
+    34→] as const
+    35→
+    36→export type NavItem = { label: string; href: string }
+    37→
+    38→export const navItems: NavItem[] = [
+    39→  { label: 'Trang chủ', href: '#home' },
+    40→  { label: 'Giới thiệu', href: '#about' },
+    41→  { label: 'Quy trình', href: '#process' },
+    42→  { label: 'Kỹ năng', href: '#skills' },
+    43→  { label: 'Showcase', href: '#showcase' },
+    44→  { label: 'Dự án', href: '#projects' },
+    45→  { label: 'Đánh giá', href: '#testimonials' },
+    46→  { label: 'Kinh nghiệm', href: '#experience' },
+    47→  { label: 'Liên hệ', href: '#contact' },
+    48→]
+    49→
+    50→export type SkillCategory = {
+    51→  title: string
+    52→  icon: string
+    53→  description: string
+    54→  skills: { name: string; level: number }[]
+    55→}
+    56→
+    57→export const skillCategories: SkillCategory[] = [
+    58→  {
+    59→    title: 'Phân tích & Kể chuyện dữ liệu',
+    60→    icon: 'bar-chart-3',
+    61→    description: 'Khai phá, phân tích thống kê và trình bày insight thuyết phục.',
+    62→    skills: [
+    63→      { name: 'SQL / BigQuery', level: 95 },
+    64→      { name: 'Python (Pandas, NumPy)', level: 90 },
+    65→      { name: 'Thống kê & A/B Testing', level: 85 },
+    66→      { name: 'Data Storytelling', level: 92 },
+    67→    ],
+    68→  },
+    69→  {
+    70→    title: 'Trực quan hóa dữ liệu',
+    71→    icon: 'pie-chart',
+    72→    description: 'Thiết kế dashboard tương tác và báo cáo điều hành.',
+    73→    skills: [
+    74→      { name: 'Power BI', level: 93 },
+    75→      { name: 'Tableau', level: 88 },
+    76→      { name: 'Looker / LookML', level: 80 },
+    77→      { name: 'Recharts / D3.js', level: 75 },
+    78→    ],
+    79→  },
+    80→  {
+    81→    title: 'Kỹ thuật Dữ liệu',
+    82→    icon: 'database',
+    83→    description: 'Xây dựng pipeline ETL và mô hình dữ liệu đáng tin cậy.',
+    84→    skills: [
+    85→      { name: 'dbt', level: 85 },
+    86→      { name: 'Airflow', level: 78 },
+    87→      { name: 'Snowflake / BigQuery', level: 88 },
+    88→      { name: 'Python ETL', level: 82 },
+    89→    ],
+    90→  },
+    91→  {
+    92→    title: 'Kinh doanh & Tư duy',
+    93→    icon: 'lightbulb',
+    94→    description: 'Hiểu bối cảnh kinh doanh và chuyển hóa thành phân tích.',
+    95→    skills: [
+    96→      { name: 'Product Analytics', level: 88 },
+    97→      { name: 'Marketing Analytics', level: 85 },
+    98→      { name: 'Finance Analytics', level: 80 },
+    99→      { name: 'Quản lý stakeholder', level: 87 },
+   100→    ],
+   101→  },
+   102→]
+   103→
+   104→// Radar chart data — competency profile
+   105→export const competencyRadar = [
+   106→  { area: 'SQL', value: 95 },
+   107→  { area: 'Python', value: 90 },
+   108→  { area: 'BI Tools', value: 91 },
+   109→  { area: 'Data Eng.', value: 82 },
+   110→  { area: 'Statistics', value: 85 },
+   111→  { area: 'Storytelling', value: 92 },
+   112→]
+   113→
+   114→export type Project = {
+   115→  id: string
+   116→  title: string
+   117→  category: 'BI Dashboard' | 'Phân tích dự đoán' | 'ETL Pipeline' | 'A/B Testing'
+   118→  summary: string
+   119→  description: string
+   120→  tags: string[]
+   121→  metrics: { label: string; value: string }[]
+   122→  tools: string[]
+   123→  accent: string // chart color token
+   124→  period: string
+   125→  impact: string
+   126→  caseStudy?: {
+   127→    challenge: string
+   128→    approach: string[]
+   129→    outcome: string
+   130→    role: string
+   131→    duration: string
+   132→    team: string
+   133→  }
+   134→}
+   135→
+   136→export const projects: Project[] = [
+   137→  {
+   138→    id: 'p1',
+   139→    title: 'Dashboard điều hành E-commerce',
+   140→    category: 'BI Dashboard',
+   141→    summary: 'Bảng điều khiển realtime theo dõi GMV, chuyển đổi và hành vi người dùng.',
+   142→    description:
+   143→      'Xây dựng suite dashboard điều hành tổng hợp dữ liệu từ 4 nguồn (web, app, CRM, kho) bằng Power BI + BigQuery. Dashboard phục vụ CEO và các Giám đốc với refresh 15 phút.',
+   144→    tags: ['Power BI', 'BigQuery', 'dbt', 'Realtime'],
+   145→    tools: ['Power BI', 'BigQuery', 'dbt', 'Airflow'],
+   146→    metrics: [
+   147→      { label: 'Giảm thời gian báo cáo', value: '85%' },
+   148→      { label: 'Người dùng nội bộ', value: '60+' },
+   149→      { label: 'Tần suất truy cập/tháng', value: '3.2K' },
+   150→    ],
+   151→    accent: 'var(--chart-1)',
+   152→    period: '2024',
+   153→    impact: 'Rút ngắn chu kỳ ra quyết định từ 5 ngày xuống 1 ngày.',
+   154→    caseStudy: {
+   155→      role: 'Lead Analyst',
+   156→      duration: '4 tháng',
+   157→      team: '5 người (1 PM, 2 engineer, 1 designer, 1 analyst)',
+   158→      challenge:
+   159→        'Ban điều hành phải chờ 5 ngày mỗi tháng để nhận báo cáo GMV từ 4 nguồn dữ liệu rời rạc (web, app, CRM, kho). Quyết định chậm trễ gây mất cơ hội kinh doanh.',
+   160→      approach: [
+   161→        'Thiết kế layered semantic model trong dbt với 3 tầng: staging, intermediate, mart.',
+   162→        'Lập lịch ELT Airflow refresh mỗi 15 phút từ BigQuery, alert tự động khi data freshness giảm.',
+   163→        'Xây dựng 12 trang dashboard Power BI phân theo vai trò: CEO, COO, Head of Growth, Head of Ops.',
+   164→        'Triển khai row-level security đảm bảo mỗi BU chỉ thấy dữ liệu của mình.',
+   165→      ],
+   166→      outcome:
+   167→        '60+ leader nội bộ tự phục vụ insight, đội analytics giảm 85% thời gian làm báo cáo ad-hoc, CEO có thể drill-down đến SKU trong 3 click.',
+   168→    },
+   169→  },
+   170→  {
+   171→    id: 'p2',
+   172→    title: 'Mô hình dự đoán rời bỏ khách hàng',
+   173→    category: 'Phân tích dự đoán',
+   174→    summary: 'Dự đoán khách hàng có nguy cơ rời bỏ 30 ngày trước với độ chính xác 89%.',
+   175→    description:
+   176→      'Phát triển pipeline feature engineering và mô hình phân loại bằng Python (scikit-learn). Tích hợp kết quả vào CRM để đội retention chủ động tiếp cận.',
+   177→    tags: ['Python', 'scikit-learn', 'Feature Eng.', 'CRM'],
+   178→    tools: ['Python', 'scikit-learn', 'Pandas', 'Snowflake'],
+   179→    metrics: [
+   180→      { label: 'AUC Score', value: '0.89' },
+   181→      { label: 'Giảm churn', value: '23%' },
+   182→      { label: 'Khách hàng giữ chân', value: '1.4K' },
+   183→    ],
+   184→    accent: 'var(--chart-2)',
+   185→    period: '2023',
+   186→    impact: 'Tiết kiệm ước tính 2.1 tỷ VND doanh thu mất khách hàng/năm.',
+   187→    caseStudy: {
+   188→      role: 'Data Analyst (ML)',
+   189→      duration: '3 tháng',
+   190→      team: '4 người (1 DS, 2 analyst, 1 CRM engineer)',
+   191→      challenge:
+   192→        'Tỷ lệ rời bỏ khách hàng (churn) đạt 8.4%/tháng, đội retention chỉ tiếp cận khi khách đã hủy — quá muộn.',
+   193→      approach: [
+   194→        'Trích xuất 47 features từ dữ liệu giao dịch, đăng nhập, support ticket 6 tháng gần nhất.',
+   195→        'So sánh 4 mô hình (Logistic, RF, XGBoost, LightGBM) — chọn XGBoost với AUC 0.89.',
+   196→        'Sử dụng SHAP values để giải thích top feature ảnh hưởng đến churn cho stakeholder.',
+   197→        'Tích hợp danh sách top-risk 200 khách/ngày vào CRM qua API, trigger workflow retention.',
+   198→      ],
+   199→      outcome:
+   200→        'Giảm churn từ 8.4% xuống 6.5%, giữ chân 1.400+ khách trong 6 tháng, tiết kiệm 2.1 tỷ VND doanh thu dự kiến mất.',
+   201→    },
+   202→  },
+   203→  {
+   204→    id: 'p3',
+   205→    title: 'Pipeline ELT trung tâm dữ liệu',
+   206→    category: 'ETL Pipeline',
+   207→    summary: 'Hiện đại hóa kho dữ liệu với dbt + Airflow, loại bỏ 12 spreadsheet thủ công.',
+   208→    description:
+   209→      'Thiết kế kiến trúc ELT chuẩn hóa 30+ nguồn dữ liệu vào Snowflake. Xây dựng 140+ dbt models với test dữ liệu tự động và tài liệu tự sinh.',
+   210→    tags: ['dbt', 'Airflow', 'Snowflake', 'CI/CD'],
+   211→    tools: ['dbt', 'Airflow', 'Snowflake', 'GitHub Actions'],
+   212→    metrics: [
+   213→      { label: 'Models dbt', value: '140+' },
+   214→      { label: 'Nguồn tích hợp', value: '30+' },
+   215→      { label: 'Data freshness', value: '99.2%' },
+   216→    ],
+   217→    accent: 'var(--chart-3)',
+   218→    period: '2023',
+   219→    impact: 'Xóa bỏ hoàn toàn 12 quy trình báo cáo thủ công bằng spreadsheet.',
+   220→    caseStudy: {
+   221→      role: 'Analytics Engineer',
+   222→      duration: '6 tháng',
+   223→      team: '3 người (2 analytics engineer, 1 data platform lead)',
+   224→      challenge:
+   225→        '12 quy trình báo cáo thủ công bằng Excel, mỗi tháng tiêu tốn 80 giờ công và hay xảy ra lỗi đối chiếu số liệu giữa các team.',
+   226→      approach: [
+   227→        'Migrate warehouse từ PostgreSQL sang Snowflake, thiết kế schema dạng star cho analytics.',
+   228→        'Xây dựng 140+ dbt models với 3 tầng staging/intermediate/mart, đầy đủ test & docs.',
+   229→        'Thiết lập CI/CD trên GitHub Actions: lint SQL, chạy dbt test, deploy tự động.',
+   230→        'Triển khái data freshness monitoring + alert Slack khi pipeline chậm hoặc fail.',
+   231→      ],
+   232→      outcome:
+   233→        'Data freshness đạt 99.2%, loại bỏ hoàn toàn 12 spreadsheet thủ công, độ tin cậy số liệu tăng mạnh — 0 incident số liệu trong 6 tháng gần nhất.',
+   234→    },
+   235→  },
+   236→  {
+   237→    id: 'p4',
+   238→    title: 'Thử nghiệm A/B tối ưu funnel',
+   239→    category: 'A/B Testing',
+   240→    summary: 'Chuỗi 18 A/B test tối ưu funnel thanh toán, tăng conversion 14%.',
+   241→    description:
+   242→      'Thiết kế framework A/B testing với power analysis, theo dõi realtime và phương pháp CUPED để giảm variance. Phối hợp chặt với đội product và design.',
+   243→    tags: ['A/B Testing', 'Statistics', 'CUPED', 'Funnel'],
+   244→    tools: ['Python', 'BigQuery', 'GrowthBook', 'Looker'],
+   245→    metrics: [
+   246→      { label: 'Tests đã chạy', value: '18' },
+   247→      { label: 'Tăng conversion', value: '+14%' },
+   248→      { label: 'Mức ý nghĩa', value: '95%' },
+   249→    ],
+   250→    accent: 'var(--chart-4)',
+   251→    period: '2024',
+   252→    impact: 'Đóng góp tăng trưởng doanh thu quý +8.4% so với baseline.',
+   253→    caseStudy: {
+   254→      role: 'Experimentation Lead',
+   255→      duration: '5 tháng',
+   256→      team: '4 người (1 analyst, 2 PM, 1 engineer)',
+   257→      challenge:
+   258→        'Tỷ lệ chuyển đổi thanh toán chững ở mức 3.1%, đội product thử nghiệm theo cảm tính không có phương pháp đo lường chuẩn.',
+   259→      approach: [
+   260→        'Thiết lập framework A/B test với power analysis trước mỗi experiment để xác định sample size.',
+   261→        'Áp dụng phương pháp CUPED giảm variance ~40%, giúp test đạt ý nghĩa thống kê nhanh hơn.',
+   262→        'Chạy 18 test chuỗi: UX checkout, payment options, upsell, social proof, urgency cue.',
+   263→        'Triển khai dashboard Looker realtime theo dõi p-value, confidence interval, effect size.',
+   264→      ],
+   265→      outcome:
+   266→        'Conversion tăng từ 3.1% → 3.5% (+14%), đóng góp +8.4% doanh thu quý, framework được chuẩn hóa cho toàn product org.',
+   267→    },
+   268→  },
+   269→  {
+   270→    id: 'p5',
+   271→    title: 'Phân tích RFM & phân khúc khách hàng',
+   272→    category: 'BI Dashboard',
+   273→    summary: 'Phân khúc 1.2 triệu khách hàng theo RFM, cá nhân hóa chiến dịch marketing.',
+   274→    description:
+   275→      'Xây dựng mô hình RFM tự động cập nhật hàng tuần. Tích hợp phân khúc vào platform marketing automation để cá nhân hóa thông điệp và ưu đãi.',
+   276→    tags: ['RFM', 'Segmentation', 'Marketing', 'Automation'],
+   277→    tools: ['SQL', 'Python', 'Tableau', 'Braze'],
+   278→    metrics: [
+   279→      { label: 'Khách hàng phân khúc', value: '1.2M' },
+   280→      { label: 'Tăng mở email', value: '+31%' },
+   281→      { label: 'ROI chiến dịch', value: '4.2x' },
+   282→    ],
+   283→    accent: 'var(--chart-5)',
+   284→    period: '2022',
+   285→    impact: 'Tăng tỷ lệ chuyển đổi chiến dịch marketing 2.3 lần.',
+   286→    caseStudy: {
+   287→      role: 'Marketing Analyst',
+   288→      duration: '2 tháng',
+   289→      team: '2 người (1 analyst, 1 marketing lead)',
+   290→      challenge:
+   291→        'Chiến dịch marketing "one-size-fits-all" cho 1.2 triệu khách hàng, tỷ lệ mở email thấp (12%), conversion chỉ 1.8%.',
+   292→      approach: [
+   293→        'Tính điểm R-F-M (Recency, Frequency, Monetary) cho từng khách, chia 11 phân khúc hành vi.',
+   294→        'Tự động hóa cập nhật điểm RFM hàng tuần qua dbt model + Snowflake.',
+   295→        'Thiết kế thông điệp & ưu đãi riêng cho 5 phân khúc priority: Champions, Loyal, At Risk, New, Lost.',
+   296→        'Tích hợp phân khúc vào Braze marketing automation qua API trigger campaign.',
+   297→      ],
+   298→      outcome:
+   299→        'Tỷ lệ mở email tăng từ 12% → 43%, conversion campaign tăng từ 1.8% → 4.1%, ROI chiến dịch đạt 4.2x.',
+   300→    },
+   301→  },
+   302→  {
+   303→    id: 'p6',
+   304→    title: 'Báo cáo tài chính tự động',
+   305→    category: 'ETL Pipeline',
+   306→    summary: 'Tự động hóa báo cáo P&L hàng tháng, giảm 40 giờ công/tháng.',
+   307→    description:
+   308→      'Xây dựng pipeline kéo dữ liệu kế toán + giao dịch, đối chiếu và xuất báo cáo P&L theo từng business unit. Dashboard drill-down cho CFO và các BU head.',
+   309→    tags: ['Finance', 'Automation', 'Power BI', 'SQL'],
+   310→    tools: ['Power BI', 'SQL Server', 'Python', 'Airflow'],
+   311→    metrics: [
+   312→      { label: 'Giờ tiết kiệm/tháng', value: '40h' },
+   313→      { label: 'Lỗi thủ công giảm', value: '98%' },
+   314→      { label: 'BU được phục vụ', value: '7' },
+   315→    ],
+   316→    accent: 'var(--chart-1)',
+   317→    period: '2022',
+   318→    impact: 'Giúp CFO đóng sổ nhanh hơn 4 ngày mỗi kỳ.',
+   319→    caseStudy: {
+   320→      role: 'Finance Analyst',
+   321→      duration: '3 tháng',
+   322→      team: '3 người (1 analyst, 1 kế toán, 1 engineer)',
+   323→      challenge:
+   324→        'Báo cáo P&L hàng tháng mất 6 ngày để đối chiếu giữa 7 BU, dùng Excel thủ công, hay sai số và chậm trễ.',
+   325→      approach: [
+   326→        'Thiết kế pipeline Airflow kéo dữ liệu kế toán + giao dịch + ngân sách vào SQL Server.',
+   327→        'Xây dựng logic đối chiếu tự động (3-way match) + cảnh báo chênh lệch > 0.5%.',
+   328→        'Phát triển dashboard Power BI drill-down theo BU → product → dòng giao dịch.',
+   329→        'Lập lịch export PDF P&L tự động gửi email cho CFO và 7 BU head mỗi ngày 1.',
+   330→      ],
+   331→      outcome:
+   332→        'Giảm 40 giờ công/tháng, lỗi thủ công giảm 98%, CFO đóng sổ nhanh hơn 4 ngày, 7 BU head chủ động xem P&L của mình bất cứ lúc nào.',
+   333→    },
+   334→  },
+   335→]
+   336→
+   337→export type Experience = {
+   338→  role: string
+   339→  company: string
+   340→  period: string
+   341→  location: string
+   342→  description: string
+   343→  achievements: string[]
+   344→  stack: string[]
+   345→}
+   346→
+   347→export const experiences: Experience[] = [
+   348→  {
+   349→    role: 'Senior Data Analyst',
+   350→    company: 'ShopVn Express',
+   351→    period: '2022 — Hiện tại',
+   352→    location: 'TP. HCM',
+   353→    description:
+   354→      'Dẫn dắt phân tích dữ liệu cho mảng marketplace với 5 triệu MAU. Cố vấn 2 analyst junior và xây dựng chuẩn analytics cho toàn team.',
+   355→    achievements: [
+   356→      'Xây dựng suite dashboard điều hành phục vụ 60+ leader nội bộ',
+   357→      'Dẫn dắt dự án A/B testing tăng conversion thanh toán 14%',
+   358→      'Giảm 40 giờ công báo cáo/tháng nhờ tự động hóa pipeline',
+   359→    ],
+   360→    stack: ['BigQuery', 'dbt', 'Power BI', 'Python', 'Airflow'],
+   361→  },
+   362→  {
+   363→    role: 'Data Analyst',
+   364→    company: 'PayNow Fintech',
+   365→    period: '2020 — 2022',
+   366→    location: 'TP. HCM',
+   367→    description:
+   368→      'Phân tích hành vi giao dịch và rủi ro cho nền tảng thanh toán số. Xây dựng hệ thống cảnh báo gian lận sơ cấp.',
+   369→    achievements: [
+   370→      'Phát hiện và ngăn chặn 340 giao dịch gian lận/tháng',
+   371→      'Thiết kế 25 dashboard tài chính & rủi ro cho ban điều hành',
+   372→      'Cải thiện tốc độ query trung bình 73% qua tối ưu SQL',
+   373→    ],
+   374→    stack: ['Snowflake', 'Tableau', 'Python', 'SQL'],
+   375→  },
+   376→  {
+   377→    role: 'Junior Data Analyst',
+   378→    company: 'MediaMetrics Agency',
+   379→    period: '2018 — 2020',
+   380→    location: 'Hà Nội',
+   381→    description:
+   382→      'Báo cáo hiệu suất chiến dịch quảng cáo số cho 15+ khách hàng doanh nghiệp. Bắt đầu hành trình chuyên sâu về data visualization.',
+   383→    achievements: [
+   384→      'Xây dựng template báo cáo tái sử dụng cho 15 khách hàng',
+   385→      'Tự học và áp dụng Python vào tự động hóa Excel reporting',
+   386→      'Đạt nhân viên xuất sắc quý 4/2019',
+   387→    ],
+   388→    stack: ['SQL', 'Excel', 'Tableau', 'Python'],
+   389→  },
+   390→]
+   391→
+   392→export const certifications = [
+   393→  { name: 'Google Data Analytics Professional', issuer: 'Google', year: '2023' },
+   394→  { name: 'Microsoft Certified: Power BI Data Analyst', issuer: 'Microsoft', year: '2022' },
+   395→  { name: 'dbt Analytics Engineering', issuer: 'dbt Labs', year: '2023' },
+   396→  { name: 'Advanced SQL & Data Modeling', issuer: 'DataCamp', year: '2021' },
+   397→]
+   398→
+   399→// Revenue trend sample data (used in hero & about charts)
+   400→export const revenueTrend = [
+   401→  { month: 'T1', revenue: 4.2, target: 4.0 },
+   402→  { month: 'T2', revenue: 4.5, target: 4.3 },
+   403→  { month: 'T3', revenue: 4.8, target: 4.5 },
+   404→  { month: 'T4', revenue: 5.1, target: 4.8 },
+   405→  { month: 'T5', revenue: 5.5, target: 5.0 },
+   406→  { month: 'T6', revenue: 5.9, target: 5.4 },
+   407→  { month: 'T7', revenue: 6.4, target: 5.8 },
+   408→  { month: 'T8', revenue: 6.8, target: 6.2 },
+   409→  { month: 'T9', revenue: 7.3, target: 6.6 },
+   410→  { month: 'T10', revenue: 7.9, target: 7.0 },
+   411→  { month: 'T11', revenue: 8.4, target: 7.5 },
+   412→  { month: 'T12', revenue: 9.1, target: 8.0 },
+   413→]
+   414→
+   415→export const channelMix = [
+   416→  { name: 'Organic', value: 38, color: 'var(--chart-1)' },
+   417→  { name: 'Paid Ads', value: 27, color: 'var(--chart-2)' },
+   418→  { name: 'Social', value: 19, color: 'var(--chart-3)' },
+   419→  { name: 'Email', value: 10, color: 'var(--chart-4)' },
+   420→  { name: 'Referral', value: 6, color: 'var(--chart-5)' },
+   421→]
+   422→
+   423→export const weeklyKpi = [
+   424→  { day: 'T2', queries: 3200, users: 1200 },
+   425→  { day: 'T3', queries: 4100, users: 1500 },
+   426→  { day: 'T4', queries: 3800, users: 1400 },
+   427→  { day: 'T5', queries: 4600, users: 1700 },
+   428→  { day: 'T6', queries: 5200, users: 1900 },
+   429→  { day: 'T6', queries: 6100, users: 2200 },
+   430→  { day: 'CN', queries: 3400, users: 1300 },
+   431→]
+   432→
+   433→// ===== DataViz Showcase datasets =====
+   434→
+   435→// Composed chart: monthly revenue (bar) + margin % (line) + target (dashed line)
+   436→export const composedMonthly = [
+   437→  { month: 'T1', revenue: 4.2, margin: 18, target: 4.0 },
+   438→  { month: 'T2', revenue: 4.5, margin: 20, target: 4.3 },
+   439→  { month: 'T3', revenue: 4.8, margin: 22, target: 4.5 },
+   440→  { month: 'T4', revenue: 5.1, margin: 21, target: 4.8 },
+   441→  { month: 'T5', revenue: 5.5, margin: 24, target: 5.0 },
+   442→  { month: 'T6', revenue: 5.9, margin: 26, target: 5.4 },
+   443→  { month: 'T7', revenue: 6.4, margin: 25, target: 5.8 },
+   444→  { month: 'T8', revenue: 6.8, margin: 28, target: 6.2 },
+   445→  { month: 'T9', revenue: 7.3, margin: 30, target: 6.6 },
+   446→]
+   447→
+   448→// Scatter: marketing spend vs revenue, sized by ROAS
+   449→export const scatterSpend = [
+   450→  { spend: 12, revenue: 38, roas: 3.2, campaign: 'Search' },
+   451→  { spend: 18, revenue: 64, roas: 3.6, campaign: 'Social' },
+   452→  { spend: 8, revenue: 22, roas: 2.8, campaign: 'Display' },
+   453→  { spend: 24, revenue: 96, roas: 4.0, campaign: 'Video' },
+   454→  { spend: 15, revenue: 51, roas: 3.4, campaign: 'Email' },
+   455→  { spend: 30, revenue: 105, roas: 3.5, campaign: 'Affiliate' },
+   456→  { spend: 10, revenue: 41, roas: 4.1, campaign: 'Influencer' },
+   457→  { spend: 22, revenue: 75, roas: 3.4, campaign: 'Retargeting' },
+   458→  { spend: 16, revenue: 58, roas: 3.6, campaign: 'Shopping' },
+   459→  { spend: 28, revenue: 88, roas: 3.1, campaign: 'CTV' },
+   460→]
+   461→
+   462→// Radial bar: KPI achievement (% to goal) across business units
+   463→export const radialKpi = [
+   464→  { unit: 'E-commerce', value: 92, fill: 'var(--chart-1)' },
+   465→  { unit: 'Marketing', value: 78, fill: 'var(--chart-2)' },
+   466→  { unit: 'Finance', value: 85, fill: 'var(--chart-3)' },
+   467→  { unit: 'Product', value: 68, fill: 'var(--chart-4)' },
+   468→  { unit: 'CS', value: 88, fill: 'var(--chart-5)' },
+   469→]
+   470→
+   471→// Heatmap-style: daily activity by hour-of-day intensity (Mon-Sun × hours)
+   472→export const heatmapData = [
+   473→  // Each row = day, each cell value = activity intensity 0-100
+   474→  { day: 'T2', h6: 12, h9: 65, h12: 88, h15: 72, h18: 95, h21: 40, h0: 8 },
+   475→  { day: 'T3', h6: 15, h9: 70, h12: 90, h15: 78, h18: 92, h21: 35, h0: 6 },
+   476→  { day: 'T4', h6: 10, h9: 68, h12: 85, h15: 74, h18: 98, h21: 45, h0: 10 },
+   477→  { day: 'T5', h6: 18, h9: 75, h12: 92, h15: 80, h18: 96, h21: 50, h0: 12 },
+   478→  { day: 'T6', h6: 22, h9: 80, h12: 95, h15: 82, h18: 88, h21: 60, h0: 15 },
+   479→  { day: 'T7', h6: 30, h9: 85, h12: 98, h15: 90, h18: 78, h21: 70, h0: 20 },
+   480→  { day: 'CN', h6: 25, h9: 60, h12: 70, h15: 65, h18: 55, h21: 48, h0: 18 },
+   481→]
+   482→
+   483→export type ShowcaseItem = {
+   484→  id: string
+   485→  type: 'composed' | 'scatter' | 'radial' | 'heatmap'
+   486→  title: string
+   487→  caption: string
+   488→  insight: string
+   489→}
+   490→
+   491→export const showcaseItems: ShowcaseItem[] = [
+   492→  {
+   493→    id: 'sv-composed',
+   494→    type: 'composed',
+   495→    title: 'Doanh thu & Biên lợi nhuận',
+   496→    caption: 'Composed chart theo dõi doanh thu (cột), biên lợi nhuận (đường) và mục tiêu (đường nét đứt).',
+   497→    insight: 'Biên lợi nhuận tăng từ 18% lên 30% trong 9 tháng — tối ưu chi phí vận hành có hiệu quả.',
+   498→  },
+   499→  {
+   500→    id: 'sv-scatter',
+   501→    type: 'scatter',
+   502→    title: 'Chi phí vs Doanh thu chiến dịch',
+   503→    caption: 'Scatter plot mối quan hệ giữa chi phí marketing và doanh thu, kích thước điểm = ROAS.',
+   504→    insight: 'Chiến dịch Video có ROAS cao nhất (4.0x) — nên phân bổ thêm ngân sách.',
+   505→  },
+   506→  {
+   507→    id: 'sv-radial',
+   508→    type: 'radial',
+   509→    title: 'Tiến độ KPI theo đơn vị',
+   510→    caption: 'Radial bar chart hiển thị % hoàn thành mục tiêu của 5 business unit.',
+   511→    insight: 'E-commerce dẫn đầu (92%), Product đang tụt hậu (68%) — cần can thiệp.',
+   512→  },
+   513→  {
+   514→    id: 'sv-heatmap',
+   515→    type: 'heatmap',
+   516→    title: 'Mật độ hoạt động người dùng',
+   517→    caption: 'Heatmap cường độ hoạt động theo ngày trong tuần và khung giờ.',
+   518→    insight: 'Khung giờ 18h-21h cuối tuần là peak — lịch chạy chiến dịch nên tập trung vào đây.',
+   519→  },
+   520→]
+   521→
+   522→// ===== Process / Methodology =====
+   523→
+   524→export type ProcessStep = {
+   525→  step: string // "01", "02" ...
+   526→  icon: string // lucide icon name key
+   527→  title: string
+   528→  description: string
+   529→  accent: string // chart color token
+   530→}
+   531→
+   532→export const processSteps: ProcessStep[] = [
+   533→  {
+   534→    step: '01',
+   535→    icon: 'search',
+   536→    title: 'Hiểu vấn đề',
+   537→    description:
+   538→      'Lắng nghe stakeholder, xác định câu hỏi kinh doanh cốt lõi và định nghĩa metric thành công trước khi viết một dòng SQL.',
+   539→    accent: 'var(--chart-1)',
+   540→  },
+   541→  {
+   542→    step: '02',
+   543→    icon: 'database',
+   544→    title: 'Thu thập & Làm sạch',
+   545→    description:
+   546→      'Trích xuất dữ liệu từ nhiều nguồn, làm sạch, chuẩn hóa và xây dựng mô hình dữ liệu đáng tin cậy để phân tích.',
+   547→    accent: 'var(--chart-2)',
+   548→  },
+   549→  {
+   550→    step: '03',
+   551→    icon: 'bar-chart-3',
+   552→    title: 'Phân tích & Trực quan hóa',
+   553→    description:
+   554→      'Khai phá thống kê, phát hiện pattern và trình bày insight qua dashboard/báo cáo thuyết phục, dễ hiểu cho mọi cấp.',
+   555→    accent: 'var(--chart-3)',
+   556→  },
+   557→  {
+   558→    step: '04',
+   559→    icon: 'rocket',
+   560→    title: 'Hành động & Đo lường',
+   561→    description:
+   562→      'Đề xuất hành động cụ thể, theo dõi tác động bằng metric và lặp lại quy trình dựa trên dữ liệu thực tế.',
+   563→    accent: 'var(--chart-4)',
+   564→  },
+   565→]
+   566→
+   567→// ===== Testimonials =====
+   568→
+   569→export type Testimonial = {
+   570→  id: string
+   571→  quote: string
+   572→  name: string
+   573→  role: string
+   574→  company: string
+   575→  initials: string
+   576→  accent: string // chart color token (var(--chart-1)..var(--chart-5))
+   577→}
+   578→
+   579→export const testimonials: Testimonial[] = [
+   580→  {
+   581→    id: 't1',
+   582→    quote:
+   583→      'Anh không chỉ phân tích tốt mà còn biết cách trình bày để ban giám đốc hiểu và hành động. Dashboard của anh thay đổi cách chúng tôi điều hành công ty.',
+   584→    name: 'Trần Hoàng',
+   585→    role: 'CPO',
+   586→    company: 'ShopVn Express',
+   587→    initials: 'TH',
+   588→    accent: 'var(--chart-1)',
+   589→  },
+   590→  {
+   591→    id: 't2',
+   592→    quote:
+   593→      'Pipeline dữ liệu mà Minh Anh xây dựng giúp team marketing ra quyết định nhanh gấp 3 lần. ROAS chiến dịch tăng rõ rệt sau khi áp dụng phân khúc RFM.',
+   594→    name: 'Lê Mai',
+   595→    role: 'Head of Growth',
+   596→    company: 'PayNow Fintech',
+   597→    initials: 'LM',
+   598→    accent: 'var(--chart-2)',
+   599→  },
+   600→  {
+   601→    id: 't3',
+   602→    quote:
+   603→      'Mô hình dự đoán churn của Minh Anh giúp đội retention chủ động tiếp cận khách hàng trước khi quá muộn. Tiết kiệm cho công ty hàng tỷ đồng mỗi năm.',
+   604→    name: 'Phạm Tuấn',
+   605→    role: 'COO',
+   606→    company: 'ShopVn Express',
+   607→    initials: 'PT',
+   608→    accent: 'var(--chart-3)',
+   609→  },
+   610→  {
+   611→    id: 't4',
+   612→    quote:
+   613→      'Làm việc với Minh Anh là trải nghiệm tuyệt vời — chuyên nghiệp, đúng deadline và luôn vượt kỳ vọng về chất lượng phân tích.',
+   614→    name: 'Nguyễn Linh',
+   615→    role: 'Data Manager',
+   616→    company: 'MediaMetrics',
+   617→    initials: 'NL',
+   618→    accent: 'var(--chart-4)',
+   619→  },
+   620→]
+   621→
+   622→// ===== Metrics Playground (interactive dashboard) =====
+   623→
+   624→export type PlaygroundPoint = {
+   625→  label: string
+   626→  value: number
+   627→  prev: number
+   628→}
+   629→
+   630→export type PlaygroundDataset = {
+   631→  id: string
+   632→  label: string
+   633→  unit: string
+   634→  base: number
+   635→  volatility: number
+   636→  color: string
+   637→  seed: number
+   638→}
+   639→
+   640→export type PlaygroundRange = {
+   641→  id: string
+   642→  label: string
+   643→  points: number
+   644→  labelTemplate: (i: number) => string
+   645→}
+   646→
+   647→/**
+   648→ * Deterministic linear congruential generator (LCG).
+   649→ * Returns a function producing pseudo-random numbers in [0, 1) for a given seed.
+   650→ * Used so the playground series is reproducible across SSR & client
+   651→ * (no Math.random / Date.now during render → no hydration mismatch).
+   652→ */
+   653→function lcg(seed: number): () => number {
+   654→  let state = seed >>> 0
+   655→  return () => {
+   656→    state = (state * 1664525 + 1013904223) >>> 0
+   657→    return state / 4294967296
+   658→  }
+   659→}
+   660→
+   661→function roundPlayground(v: number): number {
+   662→  if (v >= 1000) return Math.round(v)
+   663→  if (v >= 10) return Math.round(v * 10) / 10
+   664→  return Math.round(v * 100) / 100
+   665→}
+   666→
+   667→/**
+   668→ * Generate a deterministic time series combining trend + seasonality + noise.
+   669→ * `prev` simulates the comparable previous period (slightly lower baseline,
+   670→ * different noise stream) so the comparison overlay is meaningful.
+   671→ */
+   672→export function generateSeries(
+   673→  seed: number,
+   674→  points: number,
+   675→  base: number,
+   676→  volatility: number,
+   677→  labelTemplate: (i: number) => string,
+   678→): PlaygroundPoint[] {
+   679→  const rand = lcg(seed)
+   680→  const randPrev = lcg(seed + 99991)
+   681→  const out: PlaygroundPoint[] = []
+   682→  for (let i = 0; i < points; i++) {
+   683→    const t = points > 1 ? i / (points - 1) : 0
+   684→    const trend = 1 + t * 0.32
+   685→    const seasonal = 1 + Math.sin((i / points) * Math.PI * 2) * 0.08
+   686→    const noise = 1 + (rand() - 0.5) * volatility
+   687→    const value = base * trend * seasonal * noise
+   688→
+   689→    const prevTrend = 1 + t * 0.24
+   690→    const prevSeasonal = 1 + Math.sin((i / points) * Math.PI * 2 + 0.7) * 0.07
+   691→    const prevNoise = 1 + (randPrev() - 0.5) * volatility
+   692→    const prev = base * 0.86 * prevTrend * prevSeasonal * prevNoise
+   693→
+   694→    out.push({
+   695→      label: labelTemplate(i),
+   696→      value: roundPlayground(value),
+   697→      prev: roundPlayground(prev),
+   698→    })
+   699→  }
+   700→  return out
+   701→}
+   702→
+   703→export const playgroundDatasets: PlaygroundDataset[] = [
+   704→  {
+   705→    id: 'revenue',
+   706→    label: 'Doanh thu',
+   707→    unit: 'tỷ ₫',
+   708→    base: 5.2,
+   709→    volatility: 0.18,
+   710→    color: 'var(--chart-1)',
+   711→    seed: 101,
+   712→  },
+   713→  {
+   714→    id: 'users',
+   715→    label: 'Người dùng',
+   716→    unit: 'N',
+   717→    base: 1840,
+   718→    volatility: 0.22,
+   719→    color: 'var(--chart-2)',
+   720→    seed: 202,
+   721→  },
+   722→  {
+   723→    id: 'conversion',
+   724→    label: 'Tỷ lệ chuyển đổi',
+   725→    unit: '%',
+   726→    base: 3.4,
+   727→    volatility: 0.14,
+   728→    color: 'var(--chart-3)',
+   729→    seed: 303,
+   730→  },
+   731→]
+   732→
+   733→const weekdayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+   734→
+   735→export const playgroundRanges: PlaygroundRange[] = [
+   736→  {
+   737→    id: '7d',
+   738→    label: '7 ngày',
+   739→    points: 7,
+   740→    labelTemplate: (i) => weekdayLabels[i] ?? `D${i + 1}`,
+   741→  },
+   742→  {
+   743→    id: '30d',
+   744→    label: '30 ngày',
+   745→    points: 15,
+   746→    labelTemplate: (i) => `D${i * 2 + 1}`,
+   747→  },
+   748→  {
+   749→    id: '90d',
+   750→    label: '90 ngày',
+   751→    points: 13,
+   752→    labelTemplate: (i) => `W${i + 1}`,
+   753→  },
+   754→]
+   755→
+   756→/** Format a playground value for display based on the dataset unit. */
+   757→export function formatPlaygroundValue(value: number, unit: string): string {
+   758→  if (unit === 'tỷ ₫') return `${value.toFixed(1)} tỷ`
+   759→  if (unit === '%') return `${value.toFixed(2)}%`
+   760→  if (unit === 'N') {
+   761→    if (value >= 1000) return `${(value / 1000).toFixed(1)}K`
+   762→    return `${Math.round(value)}`
+   763→  }
+   764→  return `${value.toFixed(1)}`
+   765→}
+   766→

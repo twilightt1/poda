@@ -3,12 +3,13 @@
 import * as React from 'react'
 import { motion } from 'framer-motion'
 import { Area, AreaChart, ResponsiveContainer } from 'recharts'
-import { Briefcase, Folder, LayoutDashboard, TrendingUp, ArrowRight, Download, Sparkles } from 'lucide-react'
+import { Briefcase, Folder, LayoutDashboard, TrendingUp, ArrowRight, Sparkles } from 'lucide-react'
 
 import { profile, stats, revenueTrend } from '@/lib/portfolio-data'
 import { useCountUp } from '@/hooks/use-count-up'
 import { Button } from '@/components/ui/button'
 import { Magnetic } from '@/components/site/magnetic'
+import { ResumeDownload } from '@/components/site/resume-download'
 import { AnimatedParticles } from '@/components/site/animated-particles'
 import { TypingText } from '@/components/site/typing-text'
 import { cn } from '@/lib/utils'
@@ -153,12 +154,7 @@ export function HeroSection() {
                 </Button>
               </Magnetic>
               <Magnetic strength={0.25}>
-                <Button asChild size="lg" variant="outline">
-                  <a href={profile.resumeUrl}>
-                    <Download className="mr-1.5 h-4 w-4" />
-                    Tải CV
-                  </a>
-                </Button>
+                <ResumeDownload variant="outline" size="lg" />
               </Magnetic>
             </motion.div>
 

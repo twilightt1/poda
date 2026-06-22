@@ -5,8 +5,7 @@ import { HeroSection } from '@/components/sections/hero-section'
 import { AboutSection } from '@/components/sections/about-section'
 import { ProcessSection } from '@/components/sections/process-section'
 import { SkillsSection } from '@/components/sections/skills-section'
-import { ShowcaseSection } from '@/components/sections/showcase-section'
-import { PlaygroundSection } from '@/components/sections/playground-section'
+import { LazyShowcase, LazyPlayground } from '@/components/site/lazy-section'
 import { ProjectsSection } from '@/components/sections/projects-section'
 import { TestimonialsSection } from '@/components/sections/testimonials-section'
 import { ExperienceSection } from '@/components/sections/experience-section'
@@ -23,9 +22,8 @@ export default function Home() {
         <ProcessSection />
         <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <SkillsSection />
-        <ShowcaseSection />
-        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
-        <PlaygroundSection />
+        <LazyShowcase />
+        <LazyPlayground />
         <ProjectsSection />
         <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <TestimonialsSection />

@@ -13,12 +13,19 @@ export function ThemeToggle() {
   React.useEffect(() => setMounted(true), [])
 
   const isDark = resolvedTheme === 'dark'
+  // Stable label until mounted to avoid SSR/client hydration mismatch
+  // (resolvedTheme is undefined on server, defined on client after mount)
+  const ariaLabelText = mounted
+    ? isDark
+      ? 'Chuyển sang chế độ sáng'
+      : 'Chuyển sang chế độ tối'
+    : 'Đổi chủ đề'
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      aria-label={isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
+      aria-label={ariaLabelText}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       className="relative h-9 w-9 rounded-full border border-border/60 bg-background/60 backdrop-blur transition-colors hover:bg-accent"
     >

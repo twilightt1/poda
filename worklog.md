@@ -364,3 +364,115 @@ Priority recommendations for next phase:
 5. Enhance command palette with fuzzy search across projects and sections.
 6. Add a blog/insights section with MDX support.
 7. Performance optimization: measure Lighthouse scores and address any LCP/CLS/TBT issues.
+
+---
+Task ID: 6-a
+Agent: full-stack-developer
+Task: (1) Wrap chart-heavy ShowcaseSection & PlaygroundSection in a Client Component so they can be lazy-loaded with next/dynamic + ssr:false (forbidden inside Server Component page.tsx in Next.js 16). (2) Build a "Tải CV" button that opens a print-friendly A4 resume in a new window and auto-triggers window.print(), wired into the hero section.
+
+Work Log:
+- Read worklog.md, portfolio-data.ts (full schema), hero-section.tsx, page.tsx, button.tsx, and the head of showcase-section.tsx / playground-section.tsx to confirm they are Client Components with named exports.
+- Created src/components/site/lazy-section.tsx ('use client'): LazyShowcase and LazyPlayground use next/dynamic with ssr:false + a Tailwind skeleton (h-96 animate-pulse bg-muted/30 rounded-2xl with a Loader2 spinner + "Đang tải biểu đồ…" label). Each wrapper renders the section-divider div before the lazy section so page.tsx stays clean.
+- Created src/components/site/resume-download.tsx ('use client'): ResumeDownload({ variant, size, className }) typed via Pick<React.ComponentProps<typeof Button>, ...> (no any). On click it window.open('', '_blank', 'noopener,noreferrer,...'), writes a full HTML document (DOCTYPE + lang=vi + A4 print CSS), document.close(); an inline script calls window.print() after load (250ms delay). Sections: Header (name, role, email/phone/location, availability), Tóm tắt (bioShort), Kỹ năng (categories × skills with % level), Kinh nghiệm làm việc (role/company/period/location/description/achievements), Dự án tiêu biểu (top 6: title, category badge, period, summary, metrics), Học vấn & Chứng chỉ. Loader2 spinner while loading, Download icon + "Tải CV" label, toast.success on success, toast.error on pop-up blocked / failure. All injected strings pass through an esc() HTML-escape helper.
+- Modified src/app/page.tsx: replaced imports of ShowcaseSection / PlaygroundSection with LazyShowcase / LazyPlayground from '@/components/site/lazy-section'; removed the two redundant section-divider divs that preceded them (the wrappers include their own). All other sections unchanged.
+- Modified src/components/sections/hero-section.tsx: replaced the <Button asChild variant="outline" size="lg"><a href={profile.resumeUrl}><Download/> Tải CV</a></Button> block (inside the existing <Magnetic strength={0.25}> wrapper) with <ResumeDownload variant="outline" size="lg" /> — preserving variant/size exactly. Removed the now-unused Download import from lucide-react; Button import retained (still used by the "Xem dự án" button).
+- Ran `bun run lint` — 0 errors, 0 warnings.
+- Checked dev.log: after the edits, GET / returned 200 (766ms then 276ms). The transient `ReferenceError: Download is not defined` in the log was the intermediate Fast-Refresh state between the import edit and the JSX edit; the final compile is clean.
+
+Stage Summary:
+- Artifacts produced: src/components/site/lazy-section.tsx, src/components/site/resume-download.tsx (new); src/app/page.tsx, src/components/sections/hero-section.tsx (modified). No other files touched.
+- Architectural decision: ssr:false is now allowed because lazy-section.tsx is a 'use client' boundary — page.tsx remains a Server Component and merely imports the named wrappers.
+- Resume download is intentionally implemented via window.open + document.write (no new route) to comply with the "only / route" constraint.
+- Visual parity preserved in hero (same outline/lg variant, same Download icon position); only behavioral change is the button now generates a real printable CV instead of pointing to profile.resumeUrl='#'.
+- Lint clean; dev server healthy (200 OK on /).
+
+---
+Task ID: 6-b
+Agent: full-stack-developer
+Task: Nâng cấp Command Palette với 4 tính năng: (1) fuzzy search tùy chỉnh, (2) thêm nhóm "Dự án" với 6 project, (3) thêm nhóm "Kỹ năng" với toàn bộ skill, (4) recent items qua localStorage; đồng thời thêm action "Tải CV" thứ 5 và đảm bảo nút ResumeDownload có attribute `data-resume-download` để command palette click được.
+
+Work Log:
+- Đọc worklog.md và 4 file liên quan (command-palette.tsx hiện tại, portfolio-data.ts, projects-section.tsx, resume-download.tsx) để nắm code style + logic mở modal hiện tại (`setSelected(project)` + `<ProjectModal open={!!selected}>`).
+- Mở `src/components/site/resume-download.tsx`: thêm `data-resume-download=""` vào `<Button>` (file này do agent 6-a tạo, trước đó chưa có attribute — bổ sung để command palette có thể query+click).
+- Mở `src/components/sections/projects-section.tsx`: thêm `useEffect` đăng ký listener `open-project-modal` (CustomEvent<string>, detail = project id). Listener tìm project trong mảng `projects` và gọi `setSelected(p)` để mở ProjectModal. Cleanup `removeEventListener` khi unmount.
+- Rewrite `src/components/site/command-palette.tsx`:
+  - Thêm imports: `Download`, `TrendingUp`, `Database`, `Lightbulb` từ lucide-react; `projects`, `skillCategories`, `type Project` từ `@/lib/portfolio-data`.
+  - Thêm hàm `fuzzyMatch(value, search): number` — subsequence match với 3 bonus: (a) +0.3 nếu toàn bộ search là contiguous substring, (b) +0.15 × ratio cho word-boundary match (sau space/hyphen/underscore/đầu chuỗi), (c) +0.05 × (1 − firstIndex/length) cho match sớm. Return 0 nếu không match, 1 nếu search rỗng.
+  - Thêm `fuzzyFilter = (value, search) => fuzzyMatch(value.toLowerCase(), search.toLowerCase())` và pass vào `<Command filter={fuzzyFilter}>`.
+  - Thêm state `search` + `recentIds: string[]`, track `search` qua `onValueChange={setSearch}` trên `<Command>`.
+  - Load `recentIds` từ `localStorage.getItem('portfolio:recent-cmd-items')` trong useEffect mount (parse an toàn, filter string, slice 5).
+  - Tách `run` callback ra khỏi `close()` — tất cả item chỉ làm nghiệp vụ, `close()` được gọi 1 lần trong `handleSelect` wrapper (cùng với `recordRecent`).
+  - `recordRecent(id)` prepend + dedupe + slice 5 + ghi localStorage.
+  - `handleSelect(item)`: `recordRecent(item.id); void item.run(); close()` — chạy cho mọi PaletteItem.
+  - Thêm `projectActions`: 6 item từ `projects`, id `project-${p.id}`, hint = category, icon map theo category (LayoutDashboard / TrendingUp / Database / PieChart). `run`: scroll `#projects` rồi `requestAnimationFrame(() => dispatchEvent('open-project-modal', { detail: p.id }))`.
+  - Thêm `skillActions`: flatten `skillCategories` → 16 skill, id `skill-${catIdx}-${skillIdx}`, hint = category title, icon map theo `cat.icon`. `run`: scroll `#skills`.
+  - Thêm action "Tải CV" (id `download-resume`, icon `Download`) vào `actionItems`: `run` query `[data-resume-download]` và `.click()`, fallback `toast.error` nếu không tìm thấy.
+  - Thêm `allItemsById` Map<string, ActionItem> từ 4 mảng (nav/action/project/skill) để render nhóm "Gần đây" nhanh.
+  - Logic `showRecent`: recentIds non-empty VÀ (search rỗng HOẶC ít nhất 1 recent item fuzzy-match `${label} ${hint}`).
+  - Render nhóm "Gần đây" (CommandGroup heading="Gần đây") ở đầu CommandList kèm `<CommandSeparator />`, mỗi PaletteItem dùng `value={`recent:${item.id}:${item.label}`}` (unique, tránh xung đột value với item gốc trong cmdk index).
+  - PaletteItem refactor: thêm prop `value?` và `onSelect?: (item) => void`; onSelect chỉ gọi `onSelect?.(item)` — recordRecent + run + close đều ở parent.
+  - Hint span thêm `ml-2 max-w-[45%] shrink-0 truncate` để chứa hint dài (category title tiếng Việt) không tràn.
+  - Placeholder input cập nhật thành "Tìm điều hướng, dự án, kỹ năng, hành động…" phản ánh nhóm mới.
+- Chạy `bun run lint` → 0 error, 0 warning.
+- Chạy `bunx tsc --noEmit` scope `src/` → 0 error (các error còn lại chỉ ở `examples/` và `skills/` ngoài scope).
+- Dev log sau khi save: `GET / 200` ✓ compile sạch.
+
+Stage Summary:
+- Sản phẩm chính: `src/components/site/command-palette.tsx` rewrite hoàn toàn với 5 nhóm (Gần đây + Điều hướng + Dự án + Kỹ năng + Hành động), fuzzy matcher 0-1 score, localStorage recent tracking.
+- Sản phẩm phụ: `src/components/sections/projects-section.tsx` (+useEffect listener `open-project-modal`), `src/components/site/resume-download.tsx` (+attribute `data-resume-download`).
+- Quy ước ID dùng chung cho recent: `nav-#href`, `copy-email|mailto|toggle-theme|scroll-top|download-resume`, `project-${id}`, `skill-${catIdx}-${skillIdx}`.
+- Event contract mới: `window.dispatchEvent(new CustomEvent<string>('open-project-modal', { detail: projectId }))` — emit từ command palette, nghe ở ProjectsSection. Selector contract mới: `[data-resume-download]` — command palette tìm và click nút ResumeDownload qua selector này.
+- TypeScript strict, không `any`. Giữ nguyên 2 nhóm gốc (Điều hướng + Hành động). Lint + tsc sạch cho src/.
+
+---
+Task ID: 6 (Orchestrator — QA + Bug Fix + Lazy Sections + Resume + Command Palette + Scroll Animations + Styling)
+Agent: Z.ai Code (main)
+Task: Cron-triggered review round 5: QA via agent-browser, fix bugs, mandate styling + features, dispatch parallel subagents, update worklog.
+
+Work Log:
+- Read worklog.md (387 lines, 8 task entries). Dev server HTTP 200.
+- QA via agent-browser: 10 sections render correctly, 208+ SVGs, all global overlays (CursorGlow, SideNavRail, ReadingProgress, ScrollMiniMap) present.
+- Discovered via Next.js dev "1 Issue" badge: hydration mismatch in ThemeToggle — `aria-label` differs between server (`resolvedTheme=undefined` → "Chuyển sang chế độ tối") and client (`resolvedTheme='dark'` → "Chuyển sang chế độ sáng"). Fixed by gating dynamic label behind `mounted` flag with stable fallback "Đổi chủ đề".
+- After fix: "1 Issue" badge gone, page reloaded cleanly. Lint PASS 0 errors.
+- Dispatched 2 parallel subagents with non-overlapping file ownership:
+  - **Task 6-a (full-stack-developer)**: Created `lazy-section.tsx` (Client Component wrapper for ShowcaseSection + PlaygroundSection using `next/dynamic ssr:false` + skeleton fallback). Created `resume-download.tsx` (opens print-friendly A4 HTML resume in new window with auto-print, sections: Header/Tóm tắt/Kỹ năng/Kinh nghiệm/Dự án/Chứng chỉ). Modified `page.tsx` to use LazyShowcase/LazyPlayground. Modified `hero-section.tsx` to use ResumeDownload component (with `data-resume-download` attribute) replacing the placeholder link.
+  - **Task 6-b (full-stack-developer)**: Enhanced `command-palette.tsx` with 4 new features: (1) fuzzy search via custom subsequence matcher with bonuses for contiguous matches + word boundaries, wired into cmdk `filter` prop; (2) "Dự án" group with 6 projects (per-category icons: LayoutDashboard/TrendingUp/Database/PieChart); (3) "Kỹ năng" group with 16 skills flat-mapped from skillCategories; (4) Recent items via localStorage (last 5, "Gần đây" group at top). Added 5th action "Tải CV" that finds and clicks `[data-resume-download]` button. Modified `projects-section.tsx` to listen for `open-project-modal` CustomEvent and open ProjectModal. Added `data-resume-download=""` attribute to ResumeDownload button.
+- Self-implemented styling enhancements (Task 6-c):
+  - Added 7 scroll-driven CSS animations to `globals.css` using `animation-timeline: view()`: `scroll-reveal-up`, `scroll-reveal-scale`, `scroll-reveal-left`, `scroll-reveal-right`, `scroll-parallax-slow`, `scroll-parallax-fast`, `scroll-progress-bar`. All respect `prefers-reduced-motion` (fallback to visible).
+  - Added 9 new visual utilities: `bg-mesh` (4-radial mesh gradient), `bg-stripes` (diagonal stripe pattern), `shadow-glow-lg` (large primary glow shadow), `animate-shimmer-text` (gradient sweep across text), `border-dashed-gradient` (dashed gradient border), `text-pretty` (pretty text wrap), `hover-inset-glow` (inner shadow ring on hover), `tabular-fade` (tabular nums), `conic-accent` (rotating conic corner glow), `corner-ribbon` (triangle ribbon), `bg-scan` (scanning sweep highlight).
+  - Enhanced `process-section.tsx`: applied `scroll-reveal-up` to header, `scroll-reveal-left`/`scroll-reveal-right` alternating to step cards, `scroll-parallax-slow` to background glow, `scroll-parallax-fast` to corner stripes accent, `scroll-progress-bar` to connector line, `animate-shimmer-text` to step numbers, `conic-accent` to cards, `card-hover-lift`+`shadow-glow-lg` on hover, `glass`+`hover-inset-glow` to footer pill, `animate-bounce-slow` to rocket icon, top scan-line accent on hover, bottom progress accent line on hover, larger icon container with rotate-3 on hover.
+  - Enhanced `testimonials-section.tsx`: replaced `bg-grid` with `bg-mesh` + `bg-dots`, added `scroll-reveal-up` to header, `scroll-reveal-scale` to card container, `scroll-parallax-slow` to glow, `scroll-parallax-fast` to decorative quote icons, `glass`+`shadow-glow-lg`+`border-glow` to card, `glow-ring` to avatar, top scan-line accent, `hover-inset-glow` to counter badge pill, `animate-pulse-slow` dot indicator for auto-advance, hover-scale on dot indicators, hover-border-primary on prev/next buttons.
+
+Stage Summary:
+- Project stable, no bugs. All new features verified working.
+- BUG FIX: ThemeToggle hydration mismatch (aria-label) — resolved by gating behind `mounted` flag.
+- NEW (Task 6-a): Lazy Client wrapper for chart-heavy sections (Showcase + Playground) — proper `ssr:false` via Client boundary, addresses long-standing unresolved issue from previous rounds. Resume/CV Download feature (print-friendly A4 HTML resume auto-triggered to print, generated from portfolio-data.ts).
+- NEW (Task 6-b): Enhanced Command Palette — fuzzy search (subsequence + bonuses), "Dự án" group (6 projects → opens ProjectModal via CustomEvent), "Kỹ năng" group (16 skills), "Gần đây" recent items (localStorage, last 5), "Tải CV" action wired to ResumeDownload button. Total 36 items across 4 groups.
+- NEW (Task 6-c): 7 scroll-driven CSS animations (progressive enhancement, prefers-reduced-motion aware) + 11 new visual utilities. Applied to ProcessSection (alternating reveals, parallax bg, shimmer step numbers, conic accents, scan lines) and TestimonialsSection (mesh bg, glass card, glow ring avatar, scan lines, pulse dot indicator).
+- Files created: `src/components/site/lazy-section.tsx`, `src/components/site/resume-download.tsx`
+- Files modified: `src/components/theme-toggle.tsx` (hydration fix), `src/app/page.tsx` (lazy imports), `src/components/sections/hero-section.tsx` (ResumeDownload), `src/components/site/command-palette.tsx` (4 new features), `src/components/sections/projects-section.tsx` (open-project-modal listener), `src/components/site/resume-download.tsx` (data attribute), `src/app/globals.css` (7 scroll animations + 11 utilities), `src/components/sections/process-section.tsx` (rich styling), `src/components/sections/testimonials-section.tsx` (rich styling).
+- Verify: lint PASS (0 errors), HTTP 200, 10 sections all render, lazy Showcase (18 SVGs) + Playground (12 SVGs + 11 buttons) load on scroll, Command Palette 4 groups / 36 items, fuzzy search works ("sql" → "SQL / BigQuery"), resume button present in hero with aria-label "Tải CV PDF", no hydration warnings.
+- VLM ratings: Testimonials section 7-8/10 (good glassmorphism, depth, background patterns). Process section screenshot captured.
+
+Current project status (assessment):
+- Portfolio Data Analyst production-ready, maximally feature-rich. 10 sections + 7 global overlays + scroll-driven animations + lazy-loaded chart sections + resume download + enhanced command palette with fuzzy search.
+- Stack: Next.js 16 App Router, TypeScript strict, Tailwind v4 (OKLCH emerald/teal + 32 custom utility classes), shadcn/ui, recharts, framer-motion, next-themes, Prisma/SQLite, cmdk (with fuzzy search), sonner, next/og.
+- Performance: chart-heavy ShowcaseSection + PlaygroundSection now lazy-loaded via Client Component wrapper (`next/dynamic ssr:false`) — reduces initial bundle, loads on scroll near them.
+- Accessibility: all new animations respect `prefers-reduced-motion`, command palette has aria-labels, resume button has aria-label, dots have aria-selected.
+- SEO: dynamic OG image, JSON-LD Person, sitemap, manifest, 404 — all unchanged and intact.
+
+Unresolved issues / risks:
+- Scroll-driven animations (`animation-timeline: view()`) are progressive enhancement — only supported in Chrome/Edge 115+ and behind flag in some browsers. Falls back to visible (no animation) in unsupported browsers. Acceptable degradation.
+- Resume download opens a new window with `window.print()` — popup blockers may interfere. The ResumeDownload component catches errors and shows toast.error.
+- Command palette fuzzy search uses custom subsequence matcher (not full fuzzy with typo tolerance). Adequate for current data size (36 items).
+- The `next/dynamic` lazy loading is wired correctly, but actual Lighthouse measurement hasn't been done to verify LCP/CLS/TBT improvement.
+
+Priority recommendations for next phase:
+1. Measure Lighthouse scores (LCP/CLS/TBT) — verify lazy loading actually improves metrics.
+2. Add i18n toggle (VN/EN) for international audience — could use next-intl or custom Context.
+3. Add blog/insights subroute with MDX support for content marketing.
+4. Add a "case study" detail page (route) per project for SEO depth (currently only modal).
+5. View-transition API between sections (modern Chrome feature) for smoother navigation.
+6. Magnetic effect on more CTAs beyond hero (e.g., contact form submit button).
+7. A/B test command palette UX: measure open rate, most-used actions.
+8. Add a small "What's new" changelog widget showing recent portfolio updates.

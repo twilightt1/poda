@@ -256,6 +256,20 @@ export function ProjectsSection() {
     [active]
   )
 
+  // Allow other parts of the app (e.g. the command palette) to deep-open a
+  // project modal by dispatching a `open-project-modal` CustomEvent with the
+  // project id as `detail`.
+  React.useEffect(() => {
+    const handler = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      if (typeof id !== 'string') return
+      const p = projects.find((x) => x.id === id)
+      if (p) setSelected(p)
+    }
+    window.addEventListener('open-project-modal', handler)
+    return () => window.removeEventListener('open-project-modal', handler)
+  }, [])
+
   return (
     <section id="projects" className="relative scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

@@ -67,11 +67,12 @@ export function TestimonialsSection() {
   const current = testimonials[active]
 
   return (
-    <section id="testimonials" className="relative scroll-mt-20 py-20 sm:py-24">
+    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-24">
       {/* Background layers */}
-      <div className="absolute inset-0 -z-10 bg-grid opacity-30" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-mesh opacity-40" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-dots opacity-50" aria-hidden />
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 scroll-parallax-slow"
         style={{
           background:
             'radial-gradient(closest-side, color-mix(in oklch, var(--chart-2) 18%, transparent), transparent 70%)',
@@ -80,29 +81,47 @@ export function TestimonialsSection() {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Đánh giá"
-          title={
-            <>
-              Khách hàng & đồng nghiệp{' '}
-              <span className="text-gradient">nói gì</span>
-            </>
-          }
-          description="Những chia sẻ từ lãnh đạo và đối tác — minh chứng cho giá trị tôi mang lại qua từng dự án phân tích dữ liệu."
-        />
+        <div className="scroll-reveal-up">
+          <SectionHeader
+            eyebrow="Đánh giá"
+            title={
+              <>
+                Khách hàng & đồng nghiệp{' '}
+                <span className="text-gradient">nói gì</span>
+              </>
+            }
+            description="Những chia sẻ từ lãnh đạo và đối tác — minh chứng cho giá trị tôi mang lại qua từng dự án phân tích dữ liệu."
+          />
+        </div>
 
         <div
-          className="relative mx-auto mt-12 max-w-3xl"
+          className="relative mx-auto mt-12 max-w-3xl scroll-reveal-scale"
           onMouseEnter={pause}
           onMouseLeave={resume}
           onFocus={pause}
           onBlur={resume}
         >
-          <Card className="overflow-hidden border-border/60 shadow-lg">
+          {/* Decorative floating quote icons in background */}
+          <Quote
+            className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 text-primary/5 scroll-parallax-fast"
+            aria-hidden
+          />
+          <Quote
+            className="pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 rotate-180 text-primary/5 scroll-parallax-fast"
+            aria-hidden
+          />
+
+          <Card className="overflow-hidden border-border/60 glass shadow-glow-lg border-glow">
             <CardContent className="relative p-6 sm:p-10">
               {/* Big quote mark */}
               <Quote
                 className="pointer-events-none absolute right-6 top-6 h-16 w-16 text-primary/10 sm:h-20 sm:w-20"
+                aria-hidden
+              />
+
+              {/* Top scan-line accent */}
+              <div
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"
                 aria-hidden
               />
 
@@ -129,7 +148,7 @@ export function TestimonialsSection() {
                     </blockquote>
                     <figcaption className="mt-6 flex items-center gap-3">
                       <span
-                        className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white shadow-md ring-2 ring-background"
+                        className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white shadow-md ring-2 ring-background glow-ring"
                         style={{
                           background: `linear-gradient(135deg, ${current.accent}, var(--chart-2))`,
                         }}
@@ -155,7 +174,7 @@ export function TestimonialsSection() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-full border-border/60"
+                  className="h-9 w-9 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5"
                   aria-label="Đánh giá trước"
                   onClick={prev}
                 >
@@ -174,8 +193,8 @@ export function TestimonialsSection() {
                       className={cn(
                         'h-2 rounded-full transition-all duration-300',
                         i === active
-                          ? 'w-6 bg-primary'
-                          : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70'
+                          ? 'w-6 bg-primary shadow-[0_0_8px_0] shadow-primary/50'
+                          : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70 hover:scale-125'
                       )}
                     />
                   ))}
@@ -184,7 +203,7 @@ export function TestimonialsSection() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-full border-border/60"
+                  className="h-9 w-9 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5"
                   aria-label="Đánh giá tiếp theo"
                   onClick={next}
                 >
@@ -194,14 +213,16 @@ export function TestimonialsSection() {
             </CardContent>
           </Card>
 
-          {/* Counter badge */}
-          <div className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
+          {/* Counter badge — pill style */}
+          <div className="hover-inset-glow mx-auto mt-4 flex w-fit items-center justify-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-1.5 text-xs text-muted-foreground tabular-fade">
             <span className="font-semibold text-foreground tabular-nums">
               {String(active + 1).padStart(2, '0')}
             </span>
-            <span>/</span>
+            <span className="opacity-40">/</span>
             <span className="tabular-nums">{String(total).padStart(2, '0')}</span>
             <span className="ml-1">đánh giá</span>
+            {/* Auto-advance progress indicator dot */}
+            <span className="ml-2 inline-block h-1.5 w-1.5 animate-pulse-slow rounded-full bg-primary" aria-hidden />
           </div>
         </div>
       </div>
