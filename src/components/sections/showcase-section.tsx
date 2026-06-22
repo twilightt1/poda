@@ -210,8 +210,9 @@ const typeLabels = {
 
 export function ShowcaseSection() {
   return (
-    <section id="showcase" className="relative scroll-mt-20 py-20 sm:py-24">
+    <section id="showcase" className="relative scroll-mt-20 py-24 sm:py-28">
       <div className="absolute inset-0 -z-10 bg-grid opacity-40" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-radial-fade opacity-50" aria-hidden />
       <div
         className="absolute left-1/2 top-0 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-chart-2/10 blur-3xl"
         aria-hidden
@@ -227,7 +228,7 @@ export function ShowcaseSection() {
           description="Bộ sưu tập các kiểu biểu đồ tôi thường sử dụng để kể câu chuyện dữ liệu — từ composed chart đến heatmap, mỗi loại phục vụ một mục đích phân tích riêng."
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
           {showcaseItems.map((item, i) => {
             const Icon = typeIcons[item.type]
             const Renderer = chartRenderers[item.type]
@@ -239,33 +240,37 @@ export function ShowcaseSection() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
               >
-                <Card className="group h-full overflow-hidden border-border/60 transition-all hover:border-primary/40 hover:shadow-xl">
-                  <CardContent className="p-5">
-                    <div className="mb-3 flex items-start justify-between gap-3">
+                <Card className="group relative h-full overflow-hidden border-border/60 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl card-hover-lift glass">
+                  {/* Top accent line that grows on hover */}
+                  <div className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-primary via-chart-2 to-chart-3 transition-transform duration-300 group-hover:scale-x-100" aria-hidden />
+                  <CardContent className="relative p-6">
+                    <div className="mb-4 flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-105">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary/20 group-hover:rotate-3">
                           <Icon className="h-5 w-5" />
                         </span>
                         <div>
-                          <h3 className="text-base font-semibold leading-tight">{item.title}</h3>
-                          <p className="mt-0.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                          <h3 className="text-lg font-bold leading-tight tracking-tight hover-shimmer-underline">{item.title}</h3>
+                          <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.08em] text-muted-foreground">
                             {typeLabels[item.type]}
                           </p>
                         </div>
                       </div>
-                      <Sparkles className="h-4 w-4 shrink-0 text-primary/40 transition-colors group-hover:text-primary" />
+                      <Sparkles className="h-4 w-4 shrink-0 text-primary/40 transition-all duration-300 group-hover:text-primary group-hover:scale-125" />
                     </div>
 
-                    <p className="mb-3 text-sm text-muted-foreground">{item.caption}</p>
+                    <p className="mb-4 text-sm leading-relaxed text-muted-foreground">{item.caption}</p>
 
-                    <div className="h-56 w-full rounded-lg border border-border/40 bg-background/40 p-2">
+                    <div className="relative h-56 w-full overflow-hidden rounded-xl border border-border/40 bg-gradient-to-br from-background/60 to-background/20 p-2 transition-colors group-hover:border-primary/30">
+                      {/* Scan-line accent on hover */}
+                      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden />
                       <Renderer />
                     </div>
 
-                    <div className="mt-3 flex items-start gap-2 rounded-lg bg-primary/5 p-2.5">
-                      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-primary/8 p-3 transition-colors group-hover:bg-primary/12">
+                      <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-hover:scale-110" />
                       <p className="text-xs leading-relaxed text-foreground/80">
-                        <span className="font-semibold text-primary">Insight: </span>
+                        <span className="font-bold text-primary">Insight: </span>
                         {item.insight}
                       </p>
                     </div>
@@ -282,9 +287,9 @@ export function ShowcaseSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-border/60 bg-card/50 p-5 text-sm"
+          className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-2xl border border-border/60 bg-card/50 p-5 text-sm glass"
         >
-          <span className="text-muted-foreground">Tôi làm chủ 12+ kiểu biểu đồ, trong đó:</span>
+          <span className="font-semibold text-muted-foreground">Tôi làm chủ 12+ kiểu biểu đồ, trong đó:</span>
           {[
             { label: 'Line / Area', count: ' realtime' },
             { label: 'Bar / Column', count: ' so sánh' },
@@ -293,8 +298,8 @@ export function ShowcaseSection() {
             { label: 'Heatmap', count: ' mật độ' },
             { label: 'Funnel', count: ' chuyển đổi' },
           ].map((t) => (
-            <span key={t.label} className="inline-flex items-center gap-1.5 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            <span key={t.label} className="group/legend inline-flex items-center gap-1.5 font-medium transition-colors hover:text-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary transition-transform group-hover/legend:scale-150" />
               {t.label}
               <span className="text-xs text-muted-foreground">{t.count}</span>
             </span>

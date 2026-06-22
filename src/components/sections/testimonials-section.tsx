@@ -67,9 +67,9 @@ export function TestimonialsSection() {
   const current = testimonials[active]
 
   return (
-    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-24">
+    <section id="testimonials" className="relative scroll-mt-20 overflow-hidden py-24 sm:py-28">
       {/* Background layers */}
-      <div className="absolute inset-0 -z-10 bg-mesh opacity-40" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-mesh opacity-50" aria-hidden />
       <div className="absolute inset-0 -z-10 bg-dots opacity-50" aria-hidden />
       <div
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[460px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 scroll-parallax-slow"
@@ -95,7 +95,7 @@ export function TestimonialsSection() {
         </div>
 
         <div
-          className="relative mx-auto mt-12 max-w-3xl scroll-reveal-scale"
+          className="relative mx-auto mt-14 max-w-3xl scroll-reveal-scale"
           onMouseEnter={pause}
           onMouseLeave={resume}
           onFocus={pause}
@@ -103,19 +103,19 @@ export function TestimonialsSection() {
         >
           {/* Decorative floating quote icons in background */}
           <Quote
-            className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 text-primary/5 scroll-parallax-fast"
+            className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 text-primary/8 scroll-parallax-fast"
             aria-hidden
           />
           <Quote
-            className="pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 rotate-180 text-primary/5 scroll-parallax-fast"
+            className="pointer-events-none absolute -bottom-8 -right-8 h-24 w-24 rotate-180 text-primary/8 scroll-parallax-fast"
             aria-hidden
           />
 
           <Card className="overflow-hidden border-border/60 glass shadow-glow-lg border-glow">
-            <CardContent className="relative p-6 sm:p-10">
+            <CardContent className="relative p-8 sm:p-12">
               {/* Big quote mark */}
               <Quote
-                className="pointer-events-none absolute right-6 top-6 h-16 w-16 text-primary/10 sm:h-20 sm:w-20"
+                className="pointer-events-none absolute right-6 top-6 h-20 w-20 text-primary/12 sm:h-24 sm:w-24"
                 aria-hidden
               />
 
@@ -126,7 +126,7 @@ export function TestimonialsSection() {
               />
 
               <div
-                className="relative min-h-[200px] sm:min-h-[220px]"
+                className="relative min-h-[240px] sm:min-h-[260px]"
                 role="region"
                 aria-roledescription="carousel"
                 aria-label="Đánh giá từ khách hàng và đồng nghiệp"
@@ -141,12 +141,26 @@ export function TestimonialsSection() {
                     transition={{ duration: 0.4, ease: 'easeOut' }}
                     className="flex flex-col items-center text-center"
                   >
-                    <blockquote className="text-pretty text-lg leading-relaxed text-foreground/90 sm:text-xl">
-                      <span className="text-2xl text-primary">“</span>
+                    {/* Accent color quote marks — larger, more prominent */}
+                    <div className="mb-4 flex items-center gap-3" aria-hidden>
+                      <span
+                        className="h-px w-12"
+                        style={{ background: `linear-gradient(90deg, transparent, ${current.accent})` }}
+                      />
+                      <span className="text-xs font-bold uppercase tracking-[0.15em]" style={{ color: current.accent }}>
+                        Đánh giá xác thực
+                      </span>
+                      <span
+                        className="h-px w-12"
+                        style={{ background: `linear-gradient(90deg, ${current.accent}, transparent)` }}
+                      />
+                    </div>
+                    <blockquote className="text-pretty text-xl font-medium leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
+                      <span className="mr-1 text-3xl font-bold" style={{ color: current.accent }}>“</span>
                       {current.quote}
-                      <span className="text-2xl text-primary">”</span>
+                      <span className="ml-1 text-3xl font-bold" style={{ color: current.accent }}>”</span>
                     </blockquote>
-                    <figcaption className="mt-6 flex items-center gap-3">
+                    <figcaption className="mt-8 flex items-center gap-4 rounded-full border border-border/60 bg-background/40 py-2 pl-2 pr-5">
                       <span
                         className="flex h-12 w-12 items-center justify-center rounded-full text-sm font-bold text-white shadow-md ring-2 ring-background glow-ring"
                         style={{
@@ -157,12 +171,18 @@ export function TestimonialsSection() {
                         {current.initials}
                       </span>
                       <div className="text-left">
-                        <p className="text-sm font-semibold leading-tight">
+                        <p className="text-sm font-bold leading-tight">
                           {current.name}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {current.role} · {current.company}
                         </p>
+                      </div>
+                      {/* 5-star rating */}
+                      <div className="ml-2 flex gap-0.5" aria-hidden>
+                        {[0,1,2,3,4].map(i => (
+                          <span key={i} className="text-sm" style={{ color: current.accent }}>★</span>
+                        ))}
                       </div>
                     </figcaption>
                   </motion.figure>
@@ -174,7 +194,7 @@ export function TestimonialsSection() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5"
+                  className="h-10 w-10 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5 hover-soft-ring transition-all"
                   aria-label="Đánh giá trước"
                   onClick={prev}
                 >
@@ -193,7 +213,7 @@ export function TestimonialsSection() {
                       className={cn(
                         'h-2 rounded-full transition-all duration-300',
                         i === active
-                          ? 'w-6 bg-primary shadow-[0_0_8px_0] shadow-primary/50'
+                          ? 'w-8 bg-primary shadow-[0_0_8px_0] shadow-primary/50'
                           : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70 hover:scale-125'
                       )}
                     />
@@ -203,7 +223,7 @@ export function TestimonialsSection() {
                 <Button
                   variant="outline"
                   size="icon"
-                  className="h-9 w-9 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5"
+                  className="h-10 w-10 rounded-full border-border/60 hover:border-primary/40 hover:bg-primary/5 hover-soft-ring transition-all"
                   aria-label="Đánh giá tiếp theo"
                   onClick={next}
                 >
@@ -214,8 +234,8 @@ export function TestimonialsSection() {
           </Card>
 
           {/* Counter badge — pill style */}
-          <div className="hover-inset-glow mx-auto mt-4 flex w-fit items-center justify-center gap-2 rounded-full border border-border/60 bg-card/60 px-4 py-1.5 text-xs text-muted-foreground tabular-fade">
-            <span className="font-semibold text-foreground tabular-nums">
+          <div className="hover-inset-glow mx-auto mt-5 flex w-fit items-center justify-center gap-2 rounded-full border border-border/60 bg-card/60 px-5 py-2 text-xs text-muted-foreground tabular-fade">
+            <span className="font-bold text-foreground tabular-nums-tight">
               {String(active + 1).padStart(2, '0')}
             </span>
             <span className="opacity-40">/</span>

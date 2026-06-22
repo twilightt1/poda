@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/site/command-palette";
+import { KeyboardShortcutsDialog } from "@/components/site/keyboard-shortcuts-dialog";
 import { WhatsNewSheet } from "@/components/site/whats-new-sheet";
 import { CursorGlow } from "@/components/site/cursor-glow";
 import { SideNavRail } from "@/components/site/side-nav-rail";
@@ -95,6 +96,7 @@ export default function RootLayout({
           {children}
           <Toaster />
           <CommandPalette />
+          <KeyboardShortcutsDialog />
           <WhatsNewSheet />
           <CursorGlow />
           <SideNavRail />

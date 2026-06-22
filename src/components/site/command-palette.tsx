@@ -23,6 +23,7 @@ import {
   TrendingUp,
   Database,
   Lightbulb,
+  Keyboard,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -241,6 +242,12 @@ export function CommandPalette() {
     }
   }, [])
 
+  // Open the keyboard shortcuts help dialog (handled by
+  // <KeyboardShortcutsDialog /> mounted in the root layout).
+  const handleOpenKeyboardShortcuts = React.useCallback(() => {
+    window.dispatchEvent(new CustomEvent('open-keyboard-shortcuts'))
+  }, [])
+
   // Open a project modal from anywhere via a CustomEvent. Scrolls to the
   // projects section first so the modal context is correct.
   const handleOpenProject = React.useCallback(
@@ -307,6 +314,13 @@ export function CommandPalette() {
         icon: Download,
         run: handleDownloadResume,
       },
+      {
+        id: 'keyboard-shortcuts',
+        label: 'Phím tắt',
+        hint: '?',
+        icon: Keyboard,
+        run: handleOpenKeyboardShortcuts,
+      },
     ],
     [
       resolvedTheme,
@@ -315,6 +329,7 @@ export function CommandPalette() {
       handleToggleTheme,
       handleScrollTop,
       handleDownloadResume,
+      handleOpenKeyboardShortcuts,
     ]
   )
 
