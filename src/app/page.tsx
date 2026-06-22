@@ -6,6 +6,7 @@ import { AboutSection } from '@/components/sections/about-section'
 import { ProcessSection } from '@/components/sections/process-section'
 import { SkillsSection } from '@/components/sections/skills-section'
 import { ShowcaseSection } from '@/components/sections/showcase-section'
+import { PlaygroundSection } from '@/components/sections/playground-section'
 import { ProjectsSection } from '@/components/sections/projects-section'
 import { TestimonialsSection } from '@/components/sections/testimonials-section'
 import { ExperienceSection } from '@/components/sections/experience-section'
@@ -21,6 +22,7 @@ export default function Home() {
         <ProcessSection />
         <SkillsSection />
         <ShowcaseSection />
+        <PlaygroundSection />
         <ProjectsSection />
         <TestimonialsSection />
         <ExperienceSection />

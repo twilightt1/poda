@@ -618,3 +618,148 @@ export const testimonials: Testimonial[] = [
     accent: 'var(--chart-4)',
   },
 ]
+
+// ===== Metrics Playground (interactive dashboard) =====
+
+export type PlaygroundPoint = {
+  label: string
+  value: number
+  prev: number
+}
+
+export type PlaygroundDataset = {
+  id: string
+  label: string
+  unit: string
+  base: number
+  volatility: number
+  color: string
+  seed: number
+}
+
+export type PlaygroundRange = {
+  id: string
+  label: string
+  points: number
+  labelTemplate: (i: number) => string
+}
+
+/**
+ * Deterministic linear congruential generator (LCG).
+ * Returns a function producing pseudo-random numbers in [0, 1) for a given seed.
+ * Used so the playground series is reproducible across SSR & client
+ * (no Math.random / Date.now during render → no hydration mismatch).
+ */
+function lcg(seed: number): () => number {
+  let state = seed >>> 0
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0
+    return state / 4294967296
+  }
+}
+
+function roundPlayground(v: number): number {
+  if (v >= 1000) return Math.round(v)
+  if (v >= 10) return Math.round(v * 10) / 10
+  return Math.round(v * 100) / 100
+}
+
+/**
+ * Generate a deterministic time series combining trend + seasonality + noise.
+ * `prev` simulates the comparable previous period (slightly lower baseline,
+ * different noise stream) so the comparison overlay is meaningful.
+ */
+export function generateSeries(
+  seed: number,
+  points: number,
+  base: number,
+  volatility: number,
+  labelTemplate: (i: number) => string,
+): PlaygroundPoint[] {
+  const rand = lcg(seed)
+  const randPrev = lcg(seed + 99991)
+  const out: PlaygroundPoint[] = []
+  for (let i = 0; i < points; i++) {
+    const t = points > 1 ? i / (points - 1) : 0
+    const trend = 1 + t * 0.32
+    const seasonal = 1 + Math.sin((i / points) * Math.PI * 2) * 0.08
+    const noise = 1 + (rand() - 0.5) * volatility
+    const value = base * trend * seasonal * noise
+
+    const prevTrend = 1 + t * 0.24
+    const prevSeasonal = 1 + Math.sin((i / points) * Math.PI * 2 + 0.7) * 0.07
+    const prevNoise = 1 + (randPrev() - 0.5) * volatility
+    const prev = base * 0.86 * prevTrend * prevSeasonal * prevNoise
+
+    out.push({
+      label: labelTemplate(i),
+      value: roundPlayground(value),
+      prev: roundPlayground(prev),
+    })
+  }
+  return out
+}
+
+export const playgroundDatasets: PlaygroundDataset[] = [
+  {
+    id: 'revenue',
+    label: 'Doanh thu',
+    unit: 'tỷ ₫',
+    base: 5.2,
+    volatility: 0.18,
+    color: 'var(--chart-1)',
+    seed: 101,
+  },
+  {
+    id: 'users',
+    label: 'Người dùng',
+    unit: 'N',
+    base: 1840,
+    volatility: 0.22,
+    color: 'var(--chart-2)',
+    seed: 202,
+  },
+  {
+    id: 'conversion',
+    label: 'Tỷ lệ chuyển đổi',
+    unit: '%',
+    base: 3.4,
+    volatility: 0.14,
+    color: 'var(--chart-3)',
+    seed: 303,
+  },
+]
+
+const weekdayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']
+
+export const playgroundRanges: PlaygroundRange[] = [
+  {
+    id: '7d',
+    label: '7 ngày',
+    points: 7,
+    labelTemplate: (i) => weekdayLabels[i] ?? `D${i + 1}`,
+  },
+  {
+    id: '30d',
+    label: '30 ngày',
+    points: 15,
+    labelTemplate: (i) => `D${i * 2 + 1}`,
+  },
+  {
+    id: '90d',
+    label: '90 ngày',
+    points: 13,
+    labelTemplate: (i) => `W${i + 1}`,
+  },
+]
+
+/** Format a playground value for display based on the dataset unit. */
+export function formatPlaygroundValue(value: number, unit: string): string {
+  if (unit === 'tỷ ₫') return `${value.toFixed(1)} tỷ`
+  if (unit === '%') return `${value.toFixed(2)}%`
+  if (unit === 'N') {
+    if (value >= 1000) return `${(value / 1000).toFixed(1)}K`
+    return `${Math.round(value)}`
+  }
+  return `${value.toFixed(1)}`
+}

@@ -158,3 +158,72 @@ Priority recommendations for next phase:
 5. Thêm trang blog/case-study riêng (route con) hoặc export PDF resume từ trang Contact.
 6. Thêm i18n toggle (VN/EN) nếu hướng tới audience quốc tế.
 7. Micro-interactions: magnetic buttons, cursor glow follow, view-transition API giữa sections.
+
+---
+Task ID: 2-d
+Agent: full-stack-developer (Interactive Metrics Playground)
+Task: Build a NEW interactive "Metrics Playground" section — live mini-dashboard where users toggle dataset / time range / chart type / comparison switch and watch the main chart + 3 KPI cards update in real-time. Owns: playground-section.tsx (new), portfolio-data.ts (append), page.tsx (wire between Showcase & Projects).
+
+Work Log:
+- Đọc worklog.md + page.tsx + portfolio-data.ts + section-header.tsx + globals.css + card/badge/button/tabs/switch/toggle-group để nắm design system (emerald/teal OKLCH, dark default, utilities bg-grid/text-gradient/card-hover-lift, framer-motion reveal pattern, SectionHeader API, recharts tooltip style).
+- APPEND vào cuối `src/lib/portfolio-data.ts` (không sửa/xóa export cũ): types `PlaygroundPoint`/`PlaygroundDataset`/`PlaygroundRange`; helper `lcg()` (linear congruential generator — deterministic, không Math.random), `roundPlayground()`, `generateSeries(seed, points, base, volatility, labelTemplate)` sinh chuỗi thời gian có trend + seasonality + noise, `prev` là kỳ trước (baseline thấp hơn 14%, noise stream khác); `playgroundDatasets` (3: Doanh thu tỷ ₫ base 5.2 / Người dùng N base 1840 / Tỷ lệ chuyển đổi % base 3.4, mỗi cái color+seed riêng); `playgroundRanges` (3: 7d=7 điểm weekday / 30d=15 điểm bi-daily D1..D29 / 90d=13 điểm weekly W1..W13); `formatPlaygroundValue(value, unit)` formatter theo unit.
+- Tạo `src/components/sections/playground-section.tsx` ('use client'): section id="playground" với bg-grid opacity-30 + radial glow chart-1. SectionHeader eyebrow "Metrics Playground", title `Khám phá dữ liệu <span className="text-gradient">tương tác</span>`. Badge "Dữ liệu mẫu tương tác" với green dot animate-ping (chart-1). Card controls grid responsive (sm:grid-cols-2 lg:grid-cols-4) chứa 4 nhóm: (1) Dataset toggle 3 pills, (2) Range toggle 3 pills, (3) Chart type toggle Area/Bar/Line, (4) Switch "Kỳ trước" + Button Reset. 3 KPI cards (Tổng/Trung bình/Tăng trưởng) với AnimatedNumber count-up rAF easeOutCubic + tabular-nums, icon Coins/Activity/TrendingUp|TrendingDown, accent chart-1/chart-2/chart-1(+)chart-4(−). Main chart Card h-72 sm:h-80: ResponsiveContainer → ChartArea component switch Area/Bar/Line, gradient fill cho Area, Cell highlight bar cuối cho Bar (fillOpacity 1 vs 0.78), dot cho Line; comparison overlay = Line dashed var(--chart-4) strokeDasharray "5 4". Tooltip style per spec (popover bg, border, 0.75rem). Hint text "Thử đổi dataset..." với Sparkles icon.
+- Wire `src/app/page.tsx`: import PlaygroundSection, đặt `<PlaygroundSection />` giữa `<ShowcaseSection />` và `<ProjectsSection />`.
+- Hydration strategy: `series` tính bằng `useMemo` với LCG deterministic (pure, cùng kết quả SSR & client). Chart ResponsiveContainer + AnimatedNumber gate phía sau `mounted` flag (useState(false) → useEffect setMounted(true)): SSR render Skeleton, client-first cũng Skeleton (match), sau mount mới render recharts + animate count-up. Không dùng Math.random/Date.now trong render. framer-motion whileInView initial state giống nhau SSR & client.
+- Accessibility: toggle pills là native <button> với aria-pressed + aria-label, wrap trong role="group" aria-label; Switch có aria-label; chart container role="img" + aria-label mô tả (chart type + dataset + range + số điểm); KPI cards truyền data bằng text. Focus-visible ring trên pills.
+- `bun run lint` → PASS (0 lỗi, chỉ output `$ eslint .`).
+- Verify: `curl /` → HTTP 200. SSR HTML chứa `id="playground"`, "Metrics Playground", "Khám phá dữ liệu", "Dữ liệu mẫu tương tác". dev.log sạch — không error/warning/hydration mismatch, chỉ GET / 200 + manifest 200.
+
+Stage Summary:
+- Section "Metrics Playground" hoàn chỉnh — mini-dashboard tương tác với 5 nhóm control (dataset, range, chart type, compare switch, reset), 3 KPI cards count-up animated, 1 main chart Area/Bar/Line có comparison overlay.
+- Files tạo/sửa: `src/components/sections/playground-section.tsx` (mới), `src/lib/portfolio-data.ts` (append playground data + helpers, không động export cũ), `src/app/page.tsx` (wire giữa Showcase và Projects).
+- Tuân thủ design system: emerald/teal OKLCH, CSS vars (--primary/--chart-1..5/--card/--border/--popover...), NO indigo/blue, NO raw green/red (dùng chart-1 cho up, chart-4 cho down). SectionHeader + text-gradient. shadcn/ui (Card/Button/Badge/Switch/Skeleton). recharts (AreaChart/BarChart/LineChart + Area/Bar/Line/Cell/XAxis/YAxis/CartesianGrid/Tooltip/ResponsiveContainer). framer-motion reveal pattern chuẩn. lucide-react icons. Nội dung tiếng Việt. Responsive mobile-first (grid sm:2/lg:4 cols, chart full width, toggle wrap).
+- No hydration mismatch (LCG deterministic + mounted gate + Skeleton placeholder). Lint PASS, HTTP 200, dev.log sạch.
+
+---
+Task ID: 3 (Orchestrator — QA + Styling + Features + Integration)
+Agent: Z.ai Code (main)
+Task: Cron-triggered review round 2: QA via agent-browser, mandatorily improve styling + add features, update worklog.
+
+Work Log:
+- Đọc worklog.md (160 dòng, 4 task trước: 1, 2-a, 2-b, 2-c). Dev server HTTP 200, dev log sạch.
+- QA toàn diện agent-browser: 10 sections, 6 project cards, 158 SVGs, 1 form, 16 buttons. Test project modal bằng selector chính xác `[aria-label^="Xem chi tiết dự án"]` → `[role=dialog]` = 1 (modal mở đúng, selector broad trước đó match span nội bộ nên trả 0 — không phải bug). Lint PASS 0 lỗi. Dev log 0 error/warning. Không phát hiện bug runtime.
+- Phân công 1 subagent song song (Task 2-d) + tự làm styling (Task 3). Tách file rõ ràng: 2-d sở hữu playground-section.tsx + portfolio-data.ts (append) + page.tsx; tôi sở hữu cursor-glow.tsx + side-nav-rail.tsx + footer.tsx + layout.tsx + globals.css.
+- Task 2-d (subagent): Xây section "Metrics Playground" — mini-dashboard tương tác với 5 nhóm điều khiển (Dataset toggle 3 loại, Time range 7/30/90 ngày, Chart type Area/Bar/Line, Comparison switch "Kỳ trước", Reset button), 3 KPI cards (Tổng/Trung bình/Tăng trưởng) với AnimatedNumber count-up, chart recharts lớn (1166×320px xác nhận qua get box). Tránh hydration mismatch bằng LCG deterministic + mounted flag + Skeleton gate. Wire vào page.tsx giữa Showcase và Projects.
+- Task 3 (styling — tôi trực tiếp):
+  1. `cursor-glow.tsx` (MỚI): global cursor-following radial glow, desktop-only (pointer:fine), respects prefers-reduced-motion, ease-trailing via requestAnimationFrame, mix-blend-screen, z-[60].
+  2. `side-nav-rail.tsx` (MỚI): fixed vertical dot navigation trên right edge (xl+ only), 9 dots cho 9 section, active dot elongated + primary + layoutId="rail-active" pulse halo, hover hiện tooltip label (framer-motion AnimatePresence), click scroll-to-section smooth, dùng useScrollSpy hook có sẵn.
+  3. `footer.tsx` (ENHANCED): status strip trên cùng (availability dot animate-ping + LiveClock Asia/Ho_Chi_Minh cập nhật mỗi giây + location), 4-column grid (Brand+bio+social / Nav / Contact / Số liệu nổi bật với 3 stats), background grid + radial glow, social icons hover-lift, bottom bar với back-to-top hover-lift. LiveClock dùng setInterval + suppressHydrationWarning.
+  4. `layout.tsx`: mount `<CursorGlow />` + `<SideNavRail />` toàn cục trong ThemeProvider.
+  5. `globals.css`: thêm 3 utility mới (bg-noise SVG fractal noise overlay, animate-marquee horizontal scroll, focus-visible ring enhancement).
+- Verify cuối: lint PASS, HTTP / =200, HTTP /404 =404 (custom page), dev log sạch. DOM counts: 11 sections (was 10, +1 Playground), `#playground` =1, `nav[aria-label="Điều hướng nhanh"]` =1 (side rail), `find text "Giờ địa phương"` = ✓ (footer LiveClock render). recharts container trong playground: 1166×320px, 12 SVGs (chart render đầy đủ). VLM confirm Playground section: 5 control groups + 3 KPI cards (TỔNG 89.7 tỷ, TRUNG BÌNH 6.0, TĂNG TRƯỞNG +22.6%) hiển thị đúng.
+
+Stage Summary:
+- Project ổn định, không có bug. Tất cả tính năng mới hoạt động.
+- MỚI (Task 2-d): Section "Metrics Playground" — interactive dashboard với 5 nhóm điều khiển (dataset/time-range/chart-type/comparison/reset) + 3 KPI cards animated + chart recharts đổi realtime. Nằm giữa Showcase và Projects. Đây là feature tương tác thật, showcase năng lực data interactivity.
+- MỚI (Task 3): 3 component mới (CursorGlow, SideNavRail, enhanced Footer) + 3 CSS utilities. Micro-interactions: cursor glow follower, vertical dot nav với active tracking, live clock, hover-lift trên social/footer buttons.
+- Cấu trúc page cuối (11 sections): Hero → About → Process → Skills → Showcase → Playground → Projects → Testimonials → Experience → Contact + Footer + BackToTop + CommandPalette + CursorGlow + SideNavRail (global).
+- Lint PASS, dev server ổn định port 3000, không runtime error, không hydration mismatch.
+
+Current project status (assessment):
+- Portfolio Data Analyst production-ready, phong phú tính năng. 11 section + 5 global overlay (Navbar, Footer, BackToTop, CommandPalette, CursorGlow, SideNavRail).
+- Stack: Next.js 16 App Router, TypeScript strict, Tailwind v4 (OKLCH emerald/teal + 12 utility classes custom), shadcn/ui, recharts (12+ kiểu chart), framer-motion, next-themes, Prisma/SQLite, cmdk, react-hook-form + zod, sonner.
+- Full-stack + SEO + accessibility + micro-interactions đều hoàn chỉnh.
+- Tất cả tương tác đã verify: theme toggle, project filter, project modal, contact form (Prisma), command palette (Ctrl+K), 404 page, playground controls (5 nhóm), side nav rail, cursor glow, footer live clock.
+
+Unresolved issues / risks:
+- Avatar vẫn dùng placeholder `/avatars/avatar.png` — có thể tạo avatar chuyên nghiệp bằng Image-Generation skill.
+- Lighthouse score chưa đo thực tế (yêu cầu >90); cấu trúc đã tối ưu nhưng cần đo.
+- Cursor glow dùng mix-blend-screen — trên light mode có thể ít rõ hơn dark mode (by design, acceptable).
+- Side nav rail chỉ hiện trên xl+ breakpoint (đủ trên desktop lớn; laptop nhỏ 1280px trở xuống sẽ ẩn — có thể cân nhắc hạ xuống lg nếu muốn).
+- Playground chart: recharts ResponsiveContainer cần client mount → gate bằng Skeleton, đã xử lý hydration nhưng首次 render có thể chờ 1 tick.
+
+Priority recommendations for next phase:
+1. Đo & tối ưu Lighthouse (LCP/CLS/TBT), lazy-load chart dưới fold bằng next/dynamic ssr:false.
+2. Tạo avatar chuyên nghiệp bằng Image-Generation skill (thay placeholder).
+3. Thêm blog/insights route con (MDX) hoặc case-study detail page.
+4. Mở rộng command palette: search project theo tên, recent items lưu localStorage, fuzzy search.
+5. Thêm i18n toggle VN/EN (next-intl hoặc custom) nếu hướng tới audience quốc tế.
+6. Thêm download vCard/resume PDF feature (từ profile data).
+7. Micro-interactions nâng cao: magnetic buttons, view-transition API giữa sections, scroll-driven animations (CSS scroll-timeline).
+8. Thêm "back to section" breadcrumb hoặc mini-map khi scroll sâu.

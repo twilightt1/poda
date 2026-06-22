@@ -4,6 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/site/command-palette";
+import { CursorGlow } from "@/components/site/cursor-glow";
+import { SideNavRail } from "@/components/site/side-nav-rail";
 import { profile } from "@/lib/portfolio-data";
 
 const geistSans = Geist({
@@ -90,6 +92,8 @@ export default function RootLayout({
           {children}
           <Toaster />
           <CommandPalette />
+          <CursorGlow />
+          <SideNavRail />
         </ThemeProvider>
         <script
           type="application/ld+json"
