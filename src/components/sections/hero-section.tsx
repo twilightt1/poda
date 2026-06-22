@@ -8,6 +8,7 @@ import { Briefcase, Folder, LayoutDashboard, TrendingUp, ArrowRight, Download, S
 import { profile, stats, revenueTrend } from '@/lib/portfolio-data'
 import { useCountUp } from '@/hooks/use-count-up'
 import { Button } from '@/components/ui/button'
+import { Magnetic } from '@/components/site/magnetic'
 import { cn } from '@/lib/utils'
 
 const iconMap = {
@@ -127,18 +128,22 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.24 }}
               className="mt-7 flex flex-wrap items-center gap-3"
             >
-              <Button asChild size="lg" className="group">
-                <a href="#projects">
-                  Xem dự án
-                  <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={profile.resumeUrl}>
-                  <Download className="mr-1.5 h-4 w-4" />
-                  Tải CV
-                </a>
-              </Button>
+              <Magnetic strength={0.35}>
+                <Button asChild size="lg" className="group">
+                  <a href="#projects">
+                    Xem dự án
+                    <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </Button>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <Button asChild size="lg" variant="outline">
+                  <a href={profile.resumeUrl}>
+                    <Download className="mr-1.5 h-4 w-4" />
+                    Tải CV
+                  </a>
+                </Button>
+              </Magnetic>
             </motion.div>
 
             <motion.div

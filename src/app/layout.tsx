@@ -6,6 +6,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/site/command-palette";
 import { CursorGlow } from "@/components/site/cursor-glow";
 import { SideNavRail } from "@/components/site/side-nav-rail";
+import { ReadingProgress } from "@/components/site/reading-progress";
+import { ScrollMiniMap } from "@/components/site/scroll-minimap";
 import { profile } from "@/lib/portfolio-data";
 
 const geistSans = Geist({
@@ -94,6 +96,8 @@ export default function RootLayout({
           <CommandPalette />
           <CursorGlow />
           <SideNavRail />
+          <ReadingProgress />
+          <ScrollMiniMap />
         </ThemeProvider>
         <script
           type="application/ld+json"

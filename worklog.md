@@ -227,3 +227,54 @@ Priority recommendations for next phase:
 6. Thêm download vCard/resume PDF feature (từ profile data).
 7. Micro-interactions nâng cao: magnetic buttons, view-transition API giữa sections, scroll-driven animations (CSS scroll-timeline).
 8. Thêm "back to section" breadcrumb hoặc mini-map khi scroll sâu.
+
+---
+Task ID: 4 (Orchestrator — QA + Magnetic + Progress + Mini-map + OG Image)
+Agent: Z.ai Code (main)
+Task: Cron-triggered review round 3: QA via agent-browser, mandatorily improve styling + add features, update worklog.
+
+Work Log:
+- Đọc worklog.md (229 dòng, 6 task trước). Dev server HTTP 200, dev log sạch.
+- QA toàn diện agent-browser: 11 sections, 6 project cards, 172 SVGs, 1 form, side-rail + playground present. Lint PASS 0 lỗi. Dev log 0 error/warning. Test command palette (Ctrl+K → dialog=1), project modal (click card → dialog=1, VLM confirm title+metrics+chart+case study render đúng), playground (11 buttons, 12 SVGs). Theme toggle code wired đúng. Không phát hiện bug runtime.
+- VLM đánh giá hero round này: 8/10, không rendering issue, magnetic CTAs polished.
+- Implement trực tiếp (subagent gặp rate limit 429 nên tôi tự làm hết):
+  1. `use-magnetic.ts` (hook MỚI): magnetic hover effect, element translate theo cursor, desktop-only (pointer:fine), respects prefers-reduced-motion, rAF-throttled, radius+strength config, spring-back on leave.
+  2. `magnetic.tsx` (component MỚI): wrapper `<Magnetic>` áp dụng hook cho children. Áp dụng lên 2 hero CTA buttons ("Xem dự án" strength 0.35, "Tải CV" strength 0.25).
+  3. `reading-progress.tsx` (MỚI): circular SVG progress ring fixed bottom-left (sm+), framer-motion useScroll + useSpring cho smooth arc, center hiển thị ChevronUp + "activeIndex/total" (vd 3/11), click scroll-to-top, aria-label, mounted guard.
+  4. `scroll-minimap.tsx` (MỚI): vertical mini-map fixed left-3 (lg+), 9 segment bars (1 per section), active segment height 28px + bg-primary + glow shadow, inactive 12px + muted, framer-motion layout animation chuyển đổi mượt, hover tooltip label (AnimatePresence), click scroll-to-section, useScrollSpy, aria-label + aria-current.
+  5. `opengraph-image.tsx` (MỚI): Next.js OG image route (next/og ImageResponse), 1200×630 PNG, dark emerald gradient bg + grid overlay + radial glow, badge "DATA ANALYST PORTFOLIO", tên "Minh Anh Trần" 76px bold white + role emerald + tagline gray, decorative SVG line chart upward trending (gradient fill), 4 stat pills (6+/48/120+/73%) — data kéo từ portfolio-data.ts. Auto-wired vào meta og:image bởi Next.js (xác nhận meta tag render đúng).
+  6. `layout.tsx`: mount `<ReadingProgress />` + `<ScrollMiniMap />` toàn cục.
+  7. `page.tsx`: thêm 5 `<div className="section-divider">` giữa các section chính (Hero/About, Process/Skills, Showcase/Playground, Projects/Testimonials, Experience/Contact) — gradient line + center glowing dot.
+  8. `globals.css`: thêm 4 utility (section-divider, reveal-mask, link-underline gradient hover, border-glow animated gradient border on hover).
+- Verify cuối: lint PASS, HTTP / =200, HTTP /404 =404, HTTP /opengraph-image =200 (PNG 1200×630 RGBA hợp lệ, meta og:image:type=image/png, og:image:alt render đúng). DOM: 11 sections, 5 section-divider, reading-progress=1, scroll-minimap=1 (9 segments), sau scroll minimap vẫn 9 segments + reading progress visible=true. VLM đánh giá OG image: 8/10 "highly professional", clear branding, impactful stats, cohesive green palette, decorative upward chart.
+
+Stage Summary:
+- Project ổn định, không có bug. Tất cả tính năng mới hoạt động.
+- MỚI (Task 4): 5 component/hook mới (useMagnetic hook, Magnetic wrapper, ReadingProgress ring, ScrollMiniMap, OpengraphImage route) + 4 CSS utilities + 5 section dividers + magnetic CTAs on hero.
+- Micro-interactions: magnetic buttons (hero CTAs theo cursor), circular reading progress ring (scroll % + active section index), scroll mini-map (left rail, 9 segments, active tracking, hover tooltips), section transition dividers (gradient line + glowing dot).
+- SEO: dynamic OG image auto-generated từ profile data, phục vụ social sharing (Twitter/Facebook/LinkedIn card).
+- Cấu trúc page cuối (11 sections + 5 dividers): Hero ⟂ About → Process ⟂ Skills → Showcase ⟂ Playground → Projects ⟂ Testimonials → Experience ⟂ Contact + Footer + BackToTop + CommandPalette + CursorGlow + SideNavRail + ReadingProgress + ScrollMiniMap (global).
+- Lint PASS, dev server ổn định port 3000, không runtime error, không hydration mismatch.
+
+Current project status (assessment):
+- Portfolio Data Analyst production-ready, phong phú tính năng + micro-interactions. 11 section + 7 global overlay.
+- Stack: Next.js 16 App Router, TypeScript strict, Tailwind v4 (OKLCH emerald/teal + 16 utility classes custom), shadcn/ui, recharts (12+ kiểu chart), framer-motion (useScroll/useSpring/layout/AnimatePresence), next-themes, Prisma/SQLite, cmdk, react-hook-form + zod, sonner, next/og (dynamic OG image).
+- Full-stack + SEO (metadata + OpenGraph image + JSON-LD + sitemap + manifest + 404) + accessibility + micro-interactions (cursor glow, magnetic buttons, reading progress, scroll mini-map, side nav rail) đều hoàn chỉnh.
+- Tất cả tương tác đã verify: theme toggle, project filter, project modal, contact form, command palette (Ctrl+K), 404 page, playground controls, side nav rail, cursor glow, footer live clock, reading progress ring, scroll mini-map, magnetic CTAs, OG image route.
+
+Unresolved issues / risks:
+- Avatar vẫn dùng placeholder `/avatars/avatar.png` — có thể tạo avatar chuyên nghiệp bằng Image-Generation skill.
+- Lighthouse score chưa đo thực tế (yêu cầu >90); cấu trúc đã tối ưu nhưng cần đo.
+- Scroll mini-map (left, lg+) và SideNavRail (right, xl+) cùng tồn tại — trên màn hình lg-xl chỉ có mini-map bên trái, xl+ có cả hai; cần kiểm tra không overcrowd trên laptop 1280-1440px.
+- Reading progress ring bottom-left có thể overlap với Next.js dev indicator ("1 Issue" badge) ở dev mode — production không có badge này nên OK.
+- OG image dùng system font (không custom font) — chấp nhận được, professional đủ.
+
+Priority recommendations for next phase:
+1. Đo & tối ưu Lighthouse (LCP/CLS/TBT), lazy-load chart dưới fold bằng next/dynamic ssr:false.
+2. Tạo avatar chuyên nghiệp bằng Image-Generation skill (thay placeholder).
+3. Thêm blog/insights route con (MDX) hoặc case-study detail page.
+4. Mở rộng command palette: search project theo tên, recent items lưu localStorage, fuzzy search.
+5. Thêm i18n toggle VN/EN (next-intl) nếu hướng tới audience quốc tế.
+6. Thêm download vCard/resume PDF feature (từ profile data).
+7. Scroll-driven animations nâng cao (CSS scroll-timeline, view-transition API giữa sections).
+8. A/B test micro-interactions: đo xem magnetic buttons / scroll mini-map có tăng engagement không (nếu có analytics).

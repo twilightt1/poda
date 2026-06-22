@@ -18,14 +18,19 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
+        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <AboutSection />
         <ProcessSection />
+        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <SkillsSection />
         <ShowcaseSection />
+        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <PlaygroundSection />
         <ProjectsSection />
+        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <TestimonialsSection />
         <ExperienceSection />
+        <div className="section-divider mx-auto max-w-7xl" aria-hidden />
         <ContactSection />
       </main>
       <Footer />
