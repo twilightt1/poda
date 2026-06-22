@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/site/command-palette";
+import { WhatsNewSheet } from "@/components/site/whats-new-sheet";
 import { CursorGlow } from "@/components/site/cursor-glow";
 import { SideNavRail } from "@/components/site/side-nav-rail";
 import { ReadingProgress } from "@/components/site/reading-progress";
@@ -94,6 +95,7 @@ export default function RootLayout({
           {children}
           <Toaster />
           <CommandPalette />
+          <WhatsNewSheet />
           <CursorGlow />
           <SideNavRail />
           <ReadingProgress />

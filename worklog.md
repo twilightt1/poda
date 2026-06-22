@@ -476,3 +476,147 @@ Priority recommendations for next phase:
 6. Magnetic effect on more CTAs beyond hero (e.g., contact form submit button).
 7. A/B test command palette UX: measure open rate, most-used actions.
 8. Add a small "What's new" changelog widget showing recent portfolio updates.
+
+---
+Task ID: 7-a
+Agent: full-stack-developer
+Task: Build "What's New" changelog widget (data + bell button + slide-out timeline sheet) and integrate into navbar & layout.
+
+Work Log:
+- Đọc worklog + portfolio-data.ts + navbar.tsx + layout.tsx + sheet.tsx + badge.tsx + globals.css để nắm stack và utilities hiện có (`glass`, `scroll-reveal-up`, `scrollbar-thin`, `text-gradient`, chart tokens).
+- Thêm `ChangelogEntry` type + `changelog` const (8 entry tiếng Việt, ngày từ 2025-03-18 → 2025-06-15, newest first) vào cuối `src/lib/portfolio-data.ts` mà không động tới export cũ.
+- Tạo `src/components/site/whats-new-button.tsx` ('use client'): nút bell `variant=ghost size=icon` cùng styling với search button (h-9 w-9 rounded-full border border-border/60 bg-background/60 backdrop-blur); badge số unread màu destructive + `animate-pulse`, ring-2 ring-background; đọc localStorage `portfolio:whats-new-seen` (JSON array ID) trên mount + khi nhận event `whats-new-marked-read` + khi window focus; dispatch `open-whats-new` CustomEvent khi click; tránh hydration mismatch bằng `mounted` flag.
+- Tạo `src/components/site/whats-new-sheet.tsx` ('use client'): Sheet right side `sm:max-w-md`; lắng nghe `open-whats-new` → setOpen(true) + markAllAsRead (ghi toàn bộ ID vào localStorage + dispatch `whats-new-marked-read`); header gradient text "Có gì mới?" + Sparkles + subtitle "Nhật ký cập nhật portfolio"; body `overflow-y-auto scrollbar-thin` render timeline (dot màu theo type: feature=chart-1, improvement=chart-2, fix=chart-4, announcement=chart-3; line nối dọc gradient); mỗi card dùng `glass` + `scroll-reveal-up`, gồm version pill font-mono uppercase, type badge (Tính năng/Cải thiện/Sửa lỗi/Thông báo) có màu theo chart token, `<time>` định dạng vi-VN "15 tháng 6, 2025", title text-sm font-semibold, description text-xs muted, tag Badge variant=secondary; dot animate scale-in bằng framer-motion với stagger delay + `useReducedMotion` để tôn trọng prefers-reduced-motion; footer Heart + "Cảm ơn bạn đã theo dõi hành trình của tôi 🌿".
+- Sửa `src/components/site/navbar.tsx` surgical: thêm import + chèn `<WhatsNewButton />` giữa `<ThemeToggle />` và search `<Button>`.
+- Sửa `src/app/layout.tsx` surgical: thêm import + chèn `<WhatsNewSheet />` ngay sau `<CommandPalette />` trong ThemeProvider children.
+- Chạy `bun run lint` → 0 error. Đọc `dev.log` → compile sạch, toàn bộ GET / 200, không có error/warning.
+
+Stage Summary:
+- Files tạo: `src/components/site/whats-new-button.tsx`, `src/components/site/whats-new-sheet.tsx`.
+- Files sửa: `src/lib/portfolio-data.ts` (append `ChangelogEntry` + `changelog`), `src/components/site/navbar.tsx` (import + 1 dòng `<WhatsNewButton />`), `src/app/layout.tsx` (import + 1 dòng `<WhatsNewSheet />`).
+- Không sửa `globals.css`, `page.tsx`, hay section nào khác.
+- Verify: `bun run lint` pass (0 errors), `dev.log` clean (✓ Compiled, GET / 200, no hydration/TS errors).
+- Tuân thủ: TypeScript strict, không `any`, chỉ dùng shadcn/ui có sẵn (Button/Sheet/Badge), CSS utilities có sẵn, tiếng Việt tự nhiên, respects `prefers-reduced-motion`.
+
+---
+Task ID: 7-a
+Agent: full-stack-developer
+Task: Build "What's New" changelog widget (data + bell button + slide-out sheet) and integrate into navbar.
+
+Work Log:
+- Read worklog.md (478 lines, 11 task entries). Dev server HTTP 200.
+- Added `ChangelogEntry` type + `changelog` const (8 Vietnamese entries dated 2025-03-18 → 2025-06-15, newest first) to `src/lib/portfolio-data.ts` (append-only).
+- Created `src/components/site/whats-new-button.tsx` ('use client'): Bell icon button (variant=ghost, size=icon, same styling as search button) with unread count badge (destructive color + animate-pulse), aria-label "Có gì mới? (Xem cập nhật)", reads localStorage `portfolio:whats-new-seen` to compute unread count, dispatches `open-whats-new` CustomEvent on click.
+- Created `src/components/site/whats-new-sheet.tsx` ('use client'): Sheet (right side, sm:max-w-md), listens for `open-whats-new` event, header with gradient text + Sparkles icon, vertical timeline of 8 changelog entries with color-coded dots per type (feature=chart-1, improvement=chart-2, fix=chart-4, announcement=chart-3), each entry uses `glass` + `scroll-reveal-up` CSS classes, version pill (font-mono), type badge (Vietnamese label), date formatted in vi-VN (e.g. "15 tháng 6, 2025"), framer-motion scale-in dot with stagger + useReducedMotion, marks all as read on open, footer with heart icon + "Cảm ơn bạn đã theo dõi hành trình của tôi 🌿".
+- Modified `src/components/site/navbar.tsx` (surgical edit): inserted `<WhatsNewButton />` between `<ThemeToggle />` and the search Button.
+- Modified `src/app/layout.tsx` (surgical edit): added `<WhatsNewSheet />` immediately after `<CommandPalette />` in ThemeProvider children.
+- Ran `bun run lint` → 0 errors.
+- Verified dev.log: clean compile, GET / 200, no hydration/TS errors.
+
+Stage Summary:
+- New feature: "What's New" / "Có gì mới?" changelog widget with bell button + slide-out sheet.
+- 8 Vietnamese changelog entries with type-coded colors, version pills, formatted dates.
+- Unread badge with pulse animation tracks localStorage.
+- Timeline UI with framer-motion staggered scale-in animations.
+- Files created: `whats-new-button.tsx`, `whats-new-sheet.tsx`.
+- Files modified (surgical): `portfolio-data.ts` (append), `navbar.tsx`, `layout.tsx`.
+- Lint clean, dev log clean.
+
+---
+Task ID: 7 (Orchestrator — QA + VLM polish + Magnetic + View Transitions + Worklog)
+Agent: Z.ai Code (main)
+Task: Cron-triggered review round 6: QA via agent-browser, dispatch subagent for "What's New" widget, apply VLM polish to Projects section + add Magnetic effect + View Transition API, update worklog.
+
+Work Log:
+- Read worklog.md (478 lines, 11 task entries). Dev server HTTP 200, clean logs.
+- QA via agent-browser at viewport 1440x900: 11 sections render, 208 SVGs, 1 H1, 10 H2, 27 meta tags, bodyHeight=14236px, no console errors. All 10 section IDs present.
+- Verified global overlays: Navbar (with 21 nav buttons including new "What's New" bell), Theme toggle (label "Chuyển sang chế độ sáng" in dark mode), Command palette trigger (Ctrl+K), Footer, Reading progress.
+- Verified form: 7 contact form labels (Họ và tên, Email, Công ty, Ngân sách, Chủ đề, Nội dung). Resume button present with aria-label "Tải CV PDF".
+- Styling utilities verified: 7 scroll-reveal elements, 12 glass elements, 22 card-hover-lift, 4 gradient-border, 4 bg-dots, 1 bg-mesh.
+- VLM analysis (glm-4.6v) of Hero & Projects screenshots:
+  - Hero: visual hierarchy 7/10, color harmony 8/10, typography 7/10, whitespace 6/10, micro-interactions 5/10.
+  - Projects: visual hierarchy 7/10, color harmony 6/10, whitespace 7/10, micro-interactions 4/10.
+  - VLM feedback: increase whitespace, add more micro-interactions, sync typography.
+- Dispatched Task 7-a (full-stack-developer subagent): Built "What's New" changelog widget (8 entries, bell button, slide-out sheet with timeline). Verified lint clean + dev log clean.
+- Self-implemented styling polish (Task 7-b):
+  - Added 11 new CSS utilities to `globals.css`: `text-balance`, `tabular-nums-tight`, `bg-radial-fade`, `card-spotlight` (cursor-follow radial glow via CSS vars), `hover-shimmer-underline` (animated gradient underline on hover), `hover-number-pop`, `section-anchor-highlight`, `border-slide-gradient` (animated diagonal gradient border), `live-dot` (pulsing dot indicator for "live" status), `hover-soft-ring` (concentric ring on hover), `vertical-text`.
+  - Added View Transition API support to `globals.css`: `@supports (view-transition-name: none)` block with `vt-fade-out` (scale 1→0.98, opacity 1→0) and `vt-fade-in` (scale 1.01→1, opacity 0→1) animations, 0.35s duration with `cubic-bezier(0.2, 0.8, 0.2, 1)` easing. Honors `prefers-reduced-motion`.
+  - Created `src/hooks/use-spotlight-card.ts`: hook that tracks local mouse position via CSS custom properties (`--mouse-x`, `--mouse-y`) for `.card-spotlight` utility. Desktop-only (pointer: fine), respects prefers-reduced-motion, uses requestAnimationFrame for smooth 60fps updates.
+  - Enhanced `projects-section.tsx`:
+    - Card uses `card-spotlight` class + `useSpotlightCard` ref → cursor-follow radial glow.
+    - Chart header: h-28→h-32 (taller), px-4→px-5, `bg-scan` animated sweep, top scan-line accent on hover.
+    - Badge: text-[10px] font-bold (was font-semibold), tracking-[0.08em], `hover-soft-ring`.
+    - Period: `tabular-nums-tight`.
+    - Hover icons: `hover:scale-110`, `bg-background/80` (was /70).
+    - Title: text-lg→text-xl, font-semibold→font-bold, `tracking-tight`, `hover-shimmer-underline` (gradient underline grows on hover).
+    - Summary: `font-medium italic` (was just text-sm).
+    - Metrics: mt-4→mt-5, gap-2→gap-3, py-3→py-4, text-sm→text-base font-bold, `tabular-nums-tight`, icon turns primary on hover.
+    - Impact: rounded-lg→rounded-xl, bg-primary/5→bg-primary/8, p-2.5→p-3, `group-hover:bg-primary/12`, `leading-relaxed`.
+    - Tools: py-0.5→py-1, hover:border-primary/40 + hover:text-primary.
+    - Added footer hint with `live-dot` + "Click để xem case study" + ArrowUpRight.
+    - Card hover: -translate-y-1 → -translate-y-1.5, hover:shadow-xl → hover:shadow-2xl, hover:border-primary/40 → hover:border-primary/50.
+    - Filter bar: now wrapped in `rounded-full border bg-background/40 backdrop-blur-sm p-1.5` (was bare buttons), active button gets `hover-soft-ring`, inactive gets `hover:bg-accent/50`, `shadow-md` on active pill.
+    - Grid: mt-8→mt-10, gap-5→gap-6 (more breathing room).
+    - CTA: mt-10→mt-12, p-6→p-7, `bg-gradient-to-br from-accent/40`, `conic-accent` corner glow, h-10→h-11 icon, text-sm→text-base font-bold title, Magnetic effect on the CTA button + `shadow-glow-lg` + `hover-soft-ring`.
+    - Added `Magnetic` import + wrapped CTA button with `<Magnetic strength={0.3}>`.
+  - Enhanced `contact-section.tsx`:
+    - Imported `Magnetic` component.
+    - Wrapped submit button with `<Magnetic strength={0.25}>`.
+    - Submit button: min-w-[160px]→min-w-[180px], added `hover-soft-ring shadow-glow-lg`.
+    - Submit hint paragraph: added `live-dot` pulsing indicator + flex items-center gap-1.5.
+  - Enhanced `navbar.tsx`: Added `hover-soft-ring` to the "Liên hệ" CTA button.
+- Verified final state via agent-browser:
+  - "What's New" bell button present (aria-label "Có gì mới? (Xem cập nhật)").
+  - 6 spotlight cards (project cards).
+  - 7 live-dot indicators (1 in contact form + 6 in project footers).
+  - 10 hover-soft-ring elements (filter buttons, navbar CTA, contact submit, project badges).
+  - Contact submit text: "Gửi tin nhắn".
+  - Clicked "What's New" bell → Sheet opened with title "Có gì mới?" + 8 changelog entries.
+  - Sheet content verified: V2.4.0 Tính năng 15 tháng 6, 2025 "Thêm Playground tương tác" + description.
+  - Contact form submission test: filled name/email/subject/message via keyboard type (react-hook-form requires real keystrokes), clicked submit → POST /api/contact 200 OK + Prisma INSERT logged + success toast "Cảm ơn bạn! Tin nhắn đã được ghi nhận. Tôi sẽ phản hồi trong vòng 24 giờ." + button state changed to "Đã gửi!".
+- VLM re-evaluation of updated Projects section (post-changes):
+  - Visual hierarchy: 8/10 (was 7).
+  - Whitespace: 7/10 (was 7).
+  - Micro-interactions: 6/10 (was 4).
+  - Typography: 8/10 (was 7).
+  - VLM noted: "Enhanced micro-interactions" + "Strategic whitespace" as best improvements.
+- VLM evaluation of "What's New" sheet: 8/10 — strong visual hierarchy, cohesive color harmony, balanced information density, subtle micro-interactions. Best features: color-coded update types for quick scanning + compact scannable layout with version/date alignment.
+- Lint PASS (0 errors). Dev log: clean compile, multiple GET / 200, two POST /api/contact 200 (test submissions saved to SQLite via Prisma).
+
+Stage Summary:
+- Project stable, no bugs. All new features verified working via agent-browser + VLM.
+- NEW (Task 7-a): "What's New" changelog widget — bell icon in navbar with unread badge, slide-out Sheet with 8-entry vertical timeline, color-coded by type (feature/improvement/fix/announcement), localStorage-tracked read state, framer-motion staggered scale-in animations.
+- NEW (Task 7-b): 11 new CSS utilities (text-balance, card-spotlight, hover-shimmer-underline, live-dot, hover-soft-ring, etc.) + View Transition API support (vt-fade-out/vt-fade-in with prefers-reduced-motion fallback).
+- NEW: `useSpotlightCard` hook — cursor-following radial spotlight on project cards via CSS custom properties, desktop-only, rAF-throttled.
+- ENHANCED (Projects section): Per VLM feedback — more whitespace (h-32 header, p-6 content, gap-6 grid, mt-5 metrics), bolder typography (text-xl font-bold titles with hover-shimmer-underline, tabular-nums-tight metrics, font-medium italic summary), richer micro-interactions (card-spotlight cursor-follow glow, hover:scale-110 on action icons, live-dot footer hint, scan-line top accent on hover, hover:border-primary/40 on tools, hover:shadow-2xl card lift). Filter bar now in rounded-full container with backdrop-blur. CTA gets conic-accent + Magnetic + shadow-glow-lg.
+- ENHANCED (Contact section): Magnetic effect on submit button (strength=0.25) + shadow-glow-lg + hover-soft-ring. Live-dot pulsing indicator on the consent text. Submit button min-w increased to 180px.
+- ENHANCED (Navbar): hover-soft-ring on the "Liên hệ" CTA.
+- Files created: `src/hooks/use-spotlight-card.ts`, `src/components/site/whats-new-button.tsx`, `src/components/site/whats-new-sheet.tsx`.
+- Files modified: `src/app/globals.css` (+11 utilities + view-transition API), `src/components/sections/projects-section.tsx` (rich polish), `src/components/sections/contact-section.tsx` (magnetic submit + live-dot), `src/components/site/navbar.tsx` (hover-soft-ring on CTA), `src/components/site/navbar.tsx` + `src/app/layout.tsx` (WhatsNewButton + WhatsNewSheet integration by subagent), `src/lib/portfolio-data.ts` (changelog const).
+- VLM ratings improved across all dimensions: visual hierarchy 7→8, micro-interactions 4→6, typography 7→8.
+
+Current project status (assessment):
+- Portfolio Data Analyst production-ready, maximally feature-rich. 11 sections + 7 global overlays + scroll-driven animations + lazy-loaded chart sections + resume download + enhanced command palette with fuzzy search + What's New changelog widget + cursor-follow spotlight + view transitions API + magnetic effects on multiple CTAs.
+- Stack: Next.js 16 App Router, TypeScript strict, Tailwind v4 (OKLCH emerald/teal + 43 custom utility classes), shadcn/ui, recharts, framer-motion, next-themes, Prisma/SQLite, cmdk (with fuzzy search), sonner, next/og.
+- Performance: chart-heavy ShowcaseSection + PlaygroundSection lazy-loaded via Client Component wrapper (`next/dynamic ssr:false`) — reduces initial bundle.
+- Accessibility: all new animations respect `prefers-reduced-motion`, spotlight effect desktop-only, view transitions honor reduced-motion, command palette has aria-labels, "What's New" bell has aria-label, sheet title is semantic, dots have aria-hidden.
+- SEO: dynamic OG image, JSON-LD Person, sitemap, manifest, 404 — all intact.
+- Interaction quality: VLM rates Projects section 8/10 visual hierarchy + 8/10 typography + 6/10 micro-interactions (improved from 7/7/4). What's New sheet rated 8/10 overall.
+
+Unresolved issues / risks:
+- View Transitions API is progressive enhancement — only Chrome/Edge 111+ supports it. Falls back to instant scroll in other browsers. Acceptable.
+- Spotlight cursor-follow effect is desktop-only (pointer:fine) — mobile users won't see it. By design.
+- Two test contact submissions saved to SQLite during QA (Test User / test@example.com) — should be cleaned up before production deployment if needed.
+- "Fast Refresh had to perform a full reload" warnings appeared during intermediate edit states but final compile is clean. Not a current issue.
+
+Priority recommendations for next phase:
+1. i18n toggle (VN/EN) — would require refactoring portfolio-data.ts to support both languages via a dictionary/context.
+2. Add a "case study" detail view per project (modal is currently the only view) — could be a route-based deep-link for SEO.
+3. A/B test command palette UX: measure open rate, most-used actions, drop-off points.
+4. Add a "blog/insights" subroute with MDX support for content marketing (currently single-page constraint, but could be a child route of /).
+5. Magnetic effect on more interactive elements: testimonial prev/next buttons, project modal close button, theme toggle.
+6. Add subtle "What's New" auto-open on first visit (one-time onboarding hint).
+7. Add a keyboard shortcut to open "What's New" (e.g., Ctrl+B) — would complement the existing Ctrl+K for command palette.
+8. Performance: measure Lighthouse scores (LCP/CLS/TBT) to verify lazy loading actually improves metrics.
+9. Add micro-copy/tooltips to icons in navbar for better discoverability.
+10. Consider adding a small "share" widget to copy project URLs (deep-link to open specific project modal).

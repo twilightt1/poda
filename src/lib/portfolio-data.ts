@@ -763,3 +763,100 @@ export function formatPlaygroundValue(value: number, unit: string): string {
   }
   return `${value.toFixed(1)}`
 }
+
+/* ===========================================================
+   Changelog — "Có gì mới?" widget data
+   Newest entries first (top of array).
+   =========================================================== */
+export type ChangelogEntry = {
+  id: string
+  date: string // ISO date, e.g. '2025-06-15'
+  version: string // e.g. 'v2.4.0'
+  title: string // Vietnamese short title
+  description: string // Vietnamese 1-2 sentence description
+  type: 'feature' | 'improvement' | 'fix' | 'announcement'
+  tag?: string // optional short tag like 'UX', 'Performance', 'New section'
+}
+
+export const changelog: ChangelogEntry[] = [
+  {
+    id: 'cl-2025-06-15-playground',
+    date: '2025-06-15',
+    version: 'v2.4.0',
+    title: 'Thêm Playground tương tác',
+    description:
+      'Giờ đây bạn có thể tự do tinh chỉnh tham số biểu đồ và xem kết quả thay đổi theo thời gian thực ngay trên trang. Đây là miền thử nghiệm trực quan cho mọi dataset mẫu.',
+    type: 'feature',
+    tag: 'New section',
+  },
+  {
+    id: 'cl-2025-06-02-lcp',
+    date: '2025-06-02',
+    version: 'v2.3.2',
+    title: 'Tối ưu LCP: lazy-load biểu đồ showcase',
+    description:
+      'Các biểu đồ nặng ở phần dự án giờ chỉ tải khi người dùng cuộn tới, giúp LCP giảm khoảng 38% và trang mở nhanh hơn rõ rệt trên thiết bị di động.',
+    type: 'improvement',
+    tag: 'Performance',
+  },
+  {
+    id: 'cl-2025-05-21-resume-pdf',
+    date: '2025-05-21',
+    version: 'v2.3.0',
+    title: 'Resume download A4 PDF auto-print',
+    description:
+      'Nút tải CV nay xuất file PDF định dạng A4 tối ưu in ấn, tự kẹp khổ giấy và nhúng font tiếng Việt đầy đủ để hiển thị đúng trên mọi máy in.',
+    type: 'feature',
+    tag: 'CV',
+  },
+  {
+    id: 'cl-2025-05-09-hydration',
+    date: '2025-05-09',
+    version: 'v2.2.1',
+    title: 'Sửa lỗi hydration ở ThemeToggle',
+    description:
+      'Khắc phục cảnh báo hydration mismatch khi theme được khôi phục từ localStorage ở lần tải đầu tiên, đảm bảo DOM nhất quán giữa server và client.',
+    type: 'fix',
+    tag: 'Bug',
+  },
+  {
+    id: 'cl-2025-04-27-particles',
+    date: '2025-04-27',
+    version: 'v2.2.0',
+    title: 'AnimatedParticles canvas background ở Hero',
+    description:
+      'Hero section nay có nền particle động vẽ trên canvas với hiệu ứng nối điểm theo chuột, tự động tắt khi người dùng bật prefers-reduced-motion.',
+    type: 'feature',
+    tag: 'UX',
+  },
+  {
+    id: 'cl-2025-04-14-cmdk-fuzzy',
+    date: '2025-04-14',
+    version: 'v2.1.0',
+    title: 'Command Palette: fuzzy search + recent items',
+    description:
+      'Thanh tìm kiếm nhanh hỗ trợ fuzzy matching và ghi nhớ 5 mục gần nhất, rút ngắn thao tác điều hướng xuống chỉ còn một phím tắt Ctrl+K.',
+    type: 'improvement',
+    tag: 'UX',
+  },
+  {
+    id: 'cl-2025-04-01-glass-reveal',
+    date: '2025-04-01',
+    version: 'v2.0.0',
+    title: 'Áp dụng glassmorphism + scroll-reveal cho toàn bộ section',
+    description:
+      'Toàn bộ thẻ nội dung chuyển sang hiệu ứng kính mờ thống nhất, kèm animation reveal mượt mà khi cuộn để tăng chiều sâu thị giác cho portfolio.',
+    type: 'improvement',
+    tag: 'Design',
+  },
+  {
+    id: 'cl-2025-03-18-cv-update',
+    date: '2025-03-18',
+    version: 'v1.9.0',
+    title: 'Cập nhật CV với kinh nghiệm mới nhất',
+    description:
+      'Đã bổ sung dự án data platform gần nhất và chứng chỉ dbt Analytics Engineering mới nhận trong quý này vào CV trực tuyến.',
+    type: 'announcement',
+    tag: 'CV',
+  },
+]

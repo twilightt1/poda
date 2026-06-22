@@ -10,6 +10,7 @@ import { navItems, profile } from '@/lib/portfolio-data'
 import { useScrollSpy } from '@/hooks/use-scroll-spy'
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { WhatsNewButton } from '@/components/site/whats-new-button'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from '@/components/ui/sheet'
 
 export function Navbar() {
@@ -83,6 +84,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
+          <WhatsNewButton />
           <Button
             variant="ghost"
             size="icon"
@@ -94,7 +96,7 @@ export function Navbar() {
           >
             <Search className="h-[1.1rem] w-[1.1rem]" />
           </Button>
-          <Button asChild size="sm" className="hidden sm:inline-flex">
+          <Button asChild size="sm" className="hidden sm:inline-flex hover-soft-ring">
             <a href="#contact">Liên hệ</a>
           </Button>
 

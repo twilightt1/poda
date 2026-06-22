@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
+import { Magnetic } from '@/components/site/magnetic'
 import { toast } from 'sonner'
 
 const schema = z.object({
@@ -280,31 +281,34 @@ export function ContactSection() {
                   </Field>
 
                   <div className="flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-xs text-muted-foreground">
+                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <span className="live-dot" aria-hidden />
                       Bằng việc gửi, bạn đồng ý tôi có thể liên hệ lại qua email.
                     </p>
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="sm:min-w-[160px]"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Đang gửi...
-                        </>
-                      ) : done ? (
-                        <>
-                          <CheckCircle2 className="mr-2 h-4 w-4" />
-                          Đã gửi!
-                        </>
-                      ) : (
-                        <>
-                          <Send className="mr-2 h-4 w-4" />
-                          Gửi tin nhắn
-                        </>
-                      )}
-                    </Button>
+                    <Magnetic strength={0.25}>
+                      <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="sm:min-w-[180px] hover-soft-ring shadow-glow-lg"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Đang gửi...
+                          </>
+                        ) : done ? (
+                          <>
+                            <CheckCircle2 className="mr-2 h-4 w-4" />
+                            Đã gửi!
+                          </>
+                        ) : (
+                          <>
+                            <Send className="mr-2 h-4 w-4" />
+                            Gửi tin nhắn
+                          </>
+                        )}
+                      </Button>
+                    </Magnetic>
                   </div>
                 </form>
               </CardContent>
