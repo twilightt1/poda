@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
   },
   reactStrictMode: false,
   allowedDevOrigins: [
-    "*.space-z.ai",
-    "*.chatglm.cn",
     "127.0.0.1",
     "localhost",
   ],
